@@ -238,6 +238,18 @@ html.covered:not(.locked) #pv-lock>*{visibility:hidden}
   #ob{padding-left:calc(50vw - 300px);padding-right:calc(50vw - 300px)}
 }
 @media (min-width:1300px){.wgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.goals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.spc{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 10px 0 12px;margin-left:10px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.06);color:var(--text);font:650 14px/1 -apple-system,system-ui;transition:transform .2s}
+.spc:active{transform:scale(.94)}
+.spc .d,#side-sp .d{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 10px #30d158}
+body[data-sp=bank] .spc .d,#side-sp .d.bank{background:#0a84ff;box-shadow:0 0 10px #0a84ff}
+#side-sp .d.personal{background:#30d158;box-shadow:0 0 10px #30d158}
+.spc .dots{display:flex;gap:3px}.spc .dots b{width:5px;height:5px;border-radius:50%;background:var(--dim)}.spc .dots b.on{background:var(--text);width:12px;border-radius:3px}
+.container.spin{animation:spin .42s cubic-bezier(.2,.9,.3,1)}
+@keyframes spin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.accs.one{grid-template-columns:1fr!important}
+#side-sp{display:flex;flex-direction:column;gap:4px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.spc{display:none}}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -268,8 +280,8 @@ html.covered:not(.locked) #pv-lock>*{visibility:hidden}
   </div>
 </div>
 
-<aside id="side"><div class="sb"><div class="logo"></div>Vault</div></aside>
-<header><div class="logo"></div><h1 id="pt">Vault</h1><div class="mon hidden" id="mon"><button data-act="mprev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlab"></b><button data-act="mnext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><button class="pv-gear" id="pv-gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></button></header>
+<aside id="side"><div class="sb"><div class="logo"></div>Vault</div><div id="side-sp"></div></aside>
+<header><div class="logo"></div><h1 id="pt">Vault</h1><button class="spc" id="spc" data-act="space" aria-label="Switch space"></button><div class="mon hidden" id="mon"><button data-act="mprev" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><b id="mlab"></b><button data-act="mnext" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><button class="pv-gear" id="pv-gear" aria-label="Settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z"/></svg></button></header>
 <div class="container">
   <section id="home"></section>
   <section id="budget" class="hidden"></section>
@@ -310,7 +322,15 @@ const SUBC=Object.fromEntries(SUBS);
 const colorOf=name=>{if(SUBC[name])return SUBC[name];let h=0;for(const ch of String(name))h=(h*31+ch.charCodeAt(0))%360;return 'hsl('+h+' 70% 60%)'};
 
 /* ---------- data (keeps the old Vault data) ---------- */
-let D=load();
+/* two separate spaces (Personal, Bank): each has its own account, month plan, budgets, goals and calendar */
+const SPN={personal:'Personal',bank:'Bank'};
+let RT=loadRoot(),D=RT.sp[RT.cur];
+function blankSp(k,acc){return {v:2,acc:{[k]:acc||{name:SPN[k],bal:0,budget:k==='bank'?2000:800,tx:[]}},plan:{income:[],fixed:[],subs:[],groups:GROUPS.map(g=>({id:g[0],n:g[1],ic:g[2],c:g[3],b:0}))},goals:[],ob:0,lastRec:{[k]:mkey(new Date())}}}
+function loadRoot(){try{const x=JSON.parse(localStorage.getItem('vault3')||'null');if(x&&x.v===3&&x.sp&&x.sp.personal&&x.sp.bank){['personal','bank'].forEach(k=>{x.sp[k].plan.groups=x.sp[k].plan.groups||[]});return x}}catch(e){}
+  const d=load(),m=mkey(new Date());
+  const p=Object.assign({},d,{acc:{personal:d.acc.personal},lastRec:{personal:d.lastRec.personal||m}});
+  const b=blankSp('bank',d.acc.bank);b.lastRec={bank:d.lastRec.bank||m};
+  return {v:3,cur:'personal',sp:{personal:p,bank:b}}}
 function load(){
   try{const x=JSON.parse(localStorage.getItem('vault2')||'null');if(x&&x.v===2){x.plan.groups=x.plan.groups||[];return x}}catch(e){}
   const d={v:2,acc:{personal:{name:'Personal',bal:0,budget:800,tx:[]},bank:{name:'Bank',bal:0,budget:2000,tx:[]}},plan:{income:[],fixed:[],subs:[],groups:GROUPS.map(g=>({id:g[0],n:g[1],ic:g[2],c:g[3],b:0}))},goals:[],ob:0,lastRec:{}};
@@ -318,16 +338,16 @@ function load(){
   if(old){['personal','bank'].forEach(k=>{const o=old[k];if(!o)return;d.acc[k].bal=+o.bal||0;d.acc[k].budget=o.budget!=null?+o.budget:d.acc[k].budget;d.acc[k].tx=(o.tx||[]).map(t=>({id:uid(),a:+t.a||0,r:t.r||'',rec:!!t.rec,d:t.d||iso(new Date())}))})}
   const m=mkey(new Date());d.lastRec={personal:m,bank:m};
   return d}
-function save(){try{localStorage.setItem('vault2',JSON.stringify(D))}catch(e){toast('Storage is full: export a backup and remove goal photos')}}
+function save(){try{localStorage.setItem('vault3',JSON.stringify(RT))}catch(e){toast('Storage is full: export a backup and remove goal photos')}}
 /* monthly repeats: every transaction marked monthly is copied once at the start of each new month */
-(function(){const m=mkey(new Date());let ch=0;['personal','bank'].forEach(k=>{const A=D.acc[k];if(D.lastRec[k]===m)return;A.tx.filter(t=>t.rec).forEach(t=>{A.bal+=t.a;A.tx.push({id:uid(),a:t.a,r:t.r,cat:t.cat,rec:false,auto:1,d:m+'-01'})});D.lastRec[k]=m;ch=1});if(ch)save()})();
+(function(){const m=mkey(new Date());let ch=0;['personal','bank'].forEach(sk=>{const D=RT.sp[sk];Object.keys(D.acc).forEach(k=>{const A=D.acc[k];if(D.lastRec[k]===m)return;A.tx.filter(t=>t.rec).forEach(t=>{A.bal+=t.a;A.tx.push({id:uid(),a:t.a,r:t.r,cat:t.cat,rec:false,auto:1,d:m+'-01'})});D.lastRec[k]=m;ch=1})});if(ch)save()})();
 
 /* ---------- month maths ---------- */
 const TODAY=new Date();let VM=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);
 const dim=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
 const dayIn=(day,d)=>Math.min(day||1,dim(d));
 const sum=(L,f)=>L.reduce((s,x)=>s+(+f(x)||0),0);
-function allTx(){return ['personal','bank'].flatMap(k=>D.acc[k].tx.map((t,i)=>Object.assign({acc:k,i},t)))}
+function allTx(){return Object.keys(D.acc).flatMap(k=>D.acc[k].tx.map((t,i)=>Object.assign({acc:k,i},t)))}
 function month(d){
   const k=mkey(d),cur=mkey(TODAY),past=k<cur,isCur=k===cur,td=TODAY.getDate(),N=dim(d);
   const p=D.plan,inc=sum(p.income,x=>x.amt),fix=sum(p.fixed,x=>x.amt)+sum(p.subs,x=>x.amt),varP=sum(p.groups,x=>x.b);
@@ -340,7 +360,8 @@ function month(d){
   return {k,N,inc,fix,varP,varA,fixA,spentG,gains,daysLeft,isCur,past,saveP:inc-fix-varP,saveA:inc-fixA-varA,leftVar:varP-varA}}
 function events(d){const N=dim(d),E=[];D.plan.income.forEach(x=>E.push({day:dayIn(x.day,d),n:x.n||'Income',amt:x.amt,in:1,c:'#30d158',ic:'coin',ref:['income',x.id]}));
   D.plan.fixed.forEach(x=>E.push({day:dayIn(x.day,d),n:x.n,amt:-x.amt,c:x.c,ic:x.ic,ref:['fixed',x.id]}));D.plan.subs.forEach(x=>E.push({day:dayIn(x.day,d),n:x.n,amt:-x.amt,c:x.c||colorOf(x.n),ref:['subs',x.id]}));return E.sort((a,b)=>a.day-b.day)}
-function total(){return D.acc.personal.bal+D.acc.bank.bal}
+function total(){return sum(Object.values(D.acc),a=>a.bal)}
+const mainK=()=>Object.keys(D.acc)[0];
 function forecast(){/* current month, day by day, from today's balance */
   const d=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),M=month(d),N=M.N,td=TODAY.getDate(),E=events(d);let b=total();const per=Math.max(0,M.leftVar)/Math.max(1,N-td+1);const pts=[];let first=null,min=b;
   for(let day=td;day<=N;day++){E.filter(e=>e.day===day&&(day>td||e.in)).forEach(e=>{if(day>td||!e.in)b+=e.amt});b-=per;pts.push([day,b]);if(b<min)min=b;if(b<0&&first==null)first=day}
@@ -363,7 +384,7 @@ function toast(m){let t=$('toast');if(!t){t=document.createElement('div');t.id='
 
 /* ---------- navigation ---------- */
 const TABS=[['home','Home','home'],['budget','Budget','chart'],['cal','Calendar','cal'],['goals','Goals','goal'],['accounts','Accounts','wallet']];
-let TAB='home';const ST={bm:'planned',acc:'personal',selDay:null};
+let TAB='home';const ST={bm:'planned',acc:mainK(),selDay:null};
 $('nav').insertAdjacentHTML('beforeend',TABS.map(t=>'<button class="nb" data-tab="'+t[0]+'">'+SV(t[2])+t[1]+'</button>').join(''));
 $('side').insertAdjacentHTML('beforeend',TABS.map(t=>'<button data-tab="'+t[0]+'">'+SV(t[2])+t[1]+'</button>').join(''));
 function show(t){TAB=t;TABS.forEach(x=>$(x[0]).classList.toggle('hidden',x[0]!==t));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
@@ -376,7 +397,9 @@ let pillI=-1;function movePill(anim){const nv=$('nav'),p=nv.querySelector('.pill
 addEventListener('resize',()=>movePill(false));
 
 /* ---------- renders ---------- */
-function render(){({home:rHome,budget:rBudget,cal:rCal,goals:rGoals,accounts:rAcc})[TAB]();$('mlab').textContent=MN[VM.getMonth()].slice(0,3)+' '+VM.getFullYear();rollAll()}
+function spDraw(){const e=$('spc');if(e)e.innerHTML='<i class="d"></i><span>'+SPN[RT.cur]+'</span><i class="dots"><b class="'+(RT.cur==='personal'?'on':'')+'"></b><b class="'+(RT.cur==='bank'?'on':'')+'"></b></i>';document.body.dataset.sp=RT.cur;const sd=$('side-sp');if(sd)sd.innerHTML=['personal','bank'].map(k=>'<button data-act="space" data-k="'+k+'" class="'+(k===RT.cur?'on':'')+'"><i class="d '+k+'"></i>'+SPN[k]+'</button>').join('')}
+function swSpace(k,quiet){if(k===RT.cur||!RT.sp[k])return;RT.cur=k;D=RT.sp[k];ST.acc=mainK();ST.selDay=null;save();vib(8);spDraw();const c=document.querySelector('.container');if(!quiet&&c){c.classList.remove('spin');void c.offsetWidth;c.classList.add('spin')}render()}
+function render(){spDraw();({home:rHome,budget:rBudget,cal:rCal,goals:rGoals,accounts:rAcc})[TAB]();$('mlab').textContent=MN[VM.getMonth()].slice(0,3)+' '+VM.getFullYear();rollAll()}
 const hasPlan=()=>D.plan.income.length>0;
 
 function rHome(){const M=month(new Date(TODAY.getFullYear(),TODAY.getMonth(),1));let h='<div class="wgrid">';
@@ -384,8 +407,8 @@ function rHome(){const M=month(new Date(TODAY.getFullYear(),TODAY.getMonth(),1))
   else{const f=M.varP?M.varA/M.varP:0,left=M.leftVar;
     h+='<div class="card span" style="text-align:center"><div class="lbl" style="justify-content:center">Left to spend · '+MN[TODAY.getMonth()]+'</div>'+meter(1-f,left<0?'#ff453a':f>.85?'#ff9f0a':'#30d158','<b class="num">'+rd('hl',fmt0(left))+'</b><small>of '+fmt0(M.varP)+'</small><em>'+M.daysLeft+' days left</em>')+
       '<div class="two"><div class="st"><small>Per day</small><b class="num'+(left<0?' red':'')+'">'+fmt0(left/Math.max(1,M.daysLeft))+'</b></div><div class="st"><small>Saving this month</small><b class="num '+(M.saveA>=0?'green':'red')+'">'+fmt0(M.saveP)+'</b></div></div></div>'}
-  h+='<div><div class="accs"><button class="acc" data-act="acc" data-k="personal"><small>Personal</small><b class="num">'+fmt(D.acc.personal.bal)+'</b>'+accMonth('personal')+'</button><button class="acc" data-act="acc" data-k="bank"><small>Bank</small><b class="num">'+fmt(D.acc.bank.bal)+'</b>'+accMonth('bank')+'</button></div>'+
-    '<div class="card"><div class="lbl">Total<span class="r num" style="font-size:17px;color:var(--text)">'+fmt(total())+'</span></div><div class="sub">'+(M.gains?'<span class="green">+'+fmt(M.gains)+'</span> in · ':'')+'<span class="red">−'+fmt(M.varA)+'</span> spent this month</div></div></div>';
+  {const AK=Object.keys(D.acc);h+='<div><div class="accs'+(AK.length<2?' one':'')+'">'+AK.map(k=>'<button class="acc" data-act="acc" data-k="'+k+'"><small>'+esc(D.acc[k].name)+'</small><b class="num">'+fmt(D.acc[k].bal)+'</b>'+accMonth(k)+'</button>').join('')+'</div>'+(AK.length<2?'<div class="card"><div class="lbl">This month</div><div class="sub">'+(M.gains?'<span class="green">+'+fmt(M.gains)+'</span> in · ':'')+'<span class="red">−'+fmt(M.varA)+'</span> spent</div></div></div>':'')}
+  if(Object.keys(D.acc).length>1)h+='<div class="card"><div class="lbl">Total<span class="r num" style="font-size:17px;color:var(--text)">'+fmt(total())+'</span></div><div class="sub">'+(M.gains?'<span class="green">+'+fmt(M.gains)+'</span> in · ':'')+'<span class="red">−'+fmt(M.varA)+'</span> spent this month</div></div></div>';
   if(hasPlan()){const up=upcoming(4);h+='<div class="card"><div class="lbl">Coming up<button class="link r" data-tab="cal">Calendar</button></div>'+(up.length?up.map(evRow).join(''):'<div class="empty">Nothing else this month</div>')+'</div>'}
   if(D.goals.length){const g=D.goals[0];h+='<div class="card"><div class="lbl">Goal<button class="link r" data-tab="goals">All goals</button></div><button class="mini" data-act="goal" data-id="'+g.id+'" style="width:100%;border:0;background:none;text-align:left"><span class="ph" style="--c:'+(g.c||'#0a84ff')+'">'+(g.img?'<img alt="" src="'+g.img+'">':'')+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:17px">'+esc(g.n)+'</b><span class="sub num">'+fmt0(g.saved)+' of '+fmt0(g.target)+'</span><span class="bar" style="--c:var(--green)"><i style="width:'+Math.min(100,g.saved/Math.max(1,g.target)*100)+'%"></i></span></span></button></div>'}
   const rec=allTx().sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.i-a.i).slice(0,6);
@@ -431,8 +454,8 @@ function rCal(){const N=dim(VM),E=events(VM),k=mkey(VM),cur=mkey(TODAY),td=TODAY
 
 function rGoals(){let h='<div class="goals">'+D.goals.map(g=>{const f=Math.min(1,g.saved/Math.max(1,g.target));return '<button class="goal" data-act="goal" data-id="'+g.id+'" style="--c:'+(g.c||'#0a84ff')+'">'+(g.img?'<img alt="" src="'+g.img+'">':'')+'<div><h3>'+esc(g.n)+'</h3><div class="t num">Goal '+fmt0(g.target)+'</div></div><div><div class="bt"><div><b class="num">'+fmt0(g.saved)+'</b><small>saved</small></div><div class="num" style="font-weight:750">'+Math.round(f*100)+'%</div></div><div class="gb"><i style="width:'+f*100+'%"></i></div></div></button>'}).join('')+'<button class="goal add" data-act="newgoal">'+SV('plus')+' New goal</button></div>';$('goals').innerHTML=h}
 
-function rAcc(){const k=ST.acc,A=D.acc[k],m=mkey(TODAY),spent=-sum(A.tx.filter(t=>t.d&&t.d.startsWith(m)&&t.a<0),t=>t.a),f=A.budget?spent/A.budget:0;
-  let h='<div style="display:flex;justify-content:center;margin-bottom:12px"><button class="cyc" data-act="accsw">'+A.name+'<i><span class="'+(k==='personal'?'on':'')+'"></span><span class="'+(k==='bank'?'on':'')+'"></span></i></button></div><div class="wgrid">';
+function rAcc(){if(!D.acc[ST.acc])ST.acc=mainK();const k=ST.acc,A=D.acc[k],m=mkey(TODAY),spent=-sum(A.tx.filter(t=>t.d&&t.d.startsWith(m)&&t.a<0),t=>t.a),f=A.budget?spent/A.budget:0;
+  let h=(Object.keys(D.acc).length>1?'<div style="display:flex;justify-content:center;margin-bottom:12px"><button class="cyc" data-act="accsw">'+A.name+'<i>'+Object.keys(D.acc).map(x=>'<span class="'+(x===k?'on':'')+'"></span>').join('')+'</i></button></div>':'')+'<div class="wgrid">';
   h+='<div class="card" style="text-align:center"><div class="lbl" style="justify-content:center">'+A.name+'</div><div class="num" style="font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1.1">'+rd('ab',fmt(A.bal))+'</div>'+accMonth(k).replace('<em','<div style="margin-top:6px;font-size:14px"').replace('</em>','</div>')+
    '<div style="text-align:left;margin-top:16px"><div class="lbl">Spent vs budget<button class="link r" data-act="accbud">'+fmt0(A.budget)+'</button></div><div class="bar'+(f>1?' over':'')+'" style="--c:var(--accent);height:10px"><i style="width:'+Math.min(100,f*100)+'%"></i></div><div class="sub" style="margin-top:6px">'+fmt(spent)+' spent · '+fmt(Math.max(0,A.budget-spent))+' left</div></div></div>';
   const L=A.tx.map((t,i)=>Object.assign({acc:k,i},t)).reverse();
@@ -464,10 +487,10 @@ function editItem(kind,id,preset){const L=listOf(kind),x=id?L.find(y=>y.id===id)
 function editGroup(id){const g=D.plan.groups.find(y=>y.id===id);if(!g)return;amount({title:g.n,sub:'Budget per month',ic:g.ic,c:g.c,val:g.b||'',allowZero:true,btnc:g.c,onDone:a=>{g.b=a;save();render();obRefresh()}})}
 
 /* quick add: spending or gain */
-function quick(pre){const q=Object.assign({t:'minus',acc:TAB==='accounts'?ST.acc:'personal',cat:'groc',rec:false,r:'',a:''},pre||{});const ed=q.edit;
+function quick(pre){const q=Object.assign({t:'minus',acc:TAB==='accounts'&&D.acc[ST.acc]?ST.acc:mainK(),cat:'groc',rec:false,r:'',a:''},pre||{});const ed=q.edit;
   const step1=()=>amount({title:ed?'Edit':q.t==='minus'?'Spending':'Gain',sign:q.t==='minus'?'neg':'pos',val:q.a,next:'Next',btnc:q.t==='minus'?'#ff453a':'#30d158',
-    extra:'<div class="seg2"><button class="cyc" id="q-t">'+(q.t==='minus'?'Spending':'Gain')+'<i><span class="'+(q.t==='minus'?'on':'')+'"></span><span class="'+(q.t==='plus'?'on':'')+'"></span></i></button><button class="cyc" id="q-a">'+D.acc[q.acc].name+'<i><span class="'+(q.acc==='personal'?'on':'')+'"></span><span class="'+(q.acc==='bank'?'on':'')+'"></span></i></button></div>',
-    mount:b=>{b.querySelector('#q-t').onclick=()=>{q.a=cur();q.t=q.t==='minus'?'plus':'minus';step1()};b.querySelector('#q-a').onclick=()=>{q.a=cur();q.acc=q.acc==='personal'?'bank':'personal';step1()}},
+    extra:'<div class="seg2"><button class="cyc" id="q-t">'+(q.t==='minus'?'Spending':'Gain')+'<i><span class="'+(q.t==='minus'?'on':'')+'"></span><span class="'+(q.t==='plus'?'on':'')+'"></span></i></button><button class="cyc" id="q-a">'+(Object.keys(D.acc).length>1?D.acc[q.acc].name:SPN[RT.cur])+'<i><span class="'+(RT.cur==='personal'?'on':'')+'"></span><span class="'+(RT.cur==='bank'?'on':'')+'"></span></i></button></div>',
+    mount:b=>{b.querySelector('#q-t').onclick=()=>{q.a=cur();q.t=q.t==='minus'?'plus':'minus';step1()};b.querySelector('#q-a').onclick=()=>{q.a=cur();{if(ed){const AK=Object.keys(D.acc);q.acc=AK[(AK.indexOf(q.acc)+1)%AK.length]}else{swSpace(RT.cur==='personal'?'bank':'personal',1);q.acc=mainK()}};step1()}},
     onDone:a=>{q.a=a;step2()}});
   const cur=()=>AMS?AMS().replace(',','.'):'';
   const step2=()=>{const G=D.plan.groups;const b=sheet('<div class="hd"><div style="flex:1"><h2 class="num '+(q.t==='minus'?'red':'green')+'">'+(q.t==='minus'?'−':'+')+fmt(q.a)+'</h2><div class="sub">'+D.acc[q.acc].name+'</div></div></div>'+
@@ -488,7 +511,7 @@ function goalSheet(id){const g=D.goals.find(x=>x.id===id);if(!g)return;const f=M
   const b=sheet('<div class="goal" style="--c:'+(g.c||'#0a84ff')+';min-height:170px;margin-bottom:6px">'+(g.img?'<img alt="" src="'+g.img+'">':'')+'<div><h3>'+esc(g.n)+'</h3><div class="t num">Goal '+fmt0(g.target)+'</div></div><div><div class="bt"><div><b class="num">'+fmt0(g.saved)+'</b><small>saved · '+fmt0(Math.max(0,g.target-g.saved))+' to go</small></div><div class="num" style="font-weight:750">'+Math.round(f*100)+'%</div></div><div class="gb"><i style="width:'+f*100+'%"></i></div></div></div>'+
    '<div class="two"><button class="btn go" data-g="in" style="--c:#30d158">'+SV('plus')+' Put money in</button><button class="btn" data-g="out">'+SV('minus')+' Take out</button></div><button class="btn" data-g="edit">'+SV('edit')+' Edit</button><button class="btn ghost" data-g="del" style="color:var(--red)">Delete goal</button>');
   b.onclick=e=>{const x=e.target.closest('[data-g]');if(!x)return;const k=x.dataset.g;
-    if(k==='in'||k==='out')amount({title:g.n,sub:k==='in'?'From your Bank account':'Back to your Bank account',c:g.c||'#0a84ff',ic:'goal',btnc:k==='in'?'#30d158':'#0a84ff',onDone:a=>{const s=k==='in'?a:-Math.min(a,g.saved);g.saved=Math.round((g.saved+s)*100)/100;D.acc.bank.bal-=s;D.acc.bank.tx.push({id:uid(),a:-s,r:(s>0?'To ':'From ')+g.n,cat:'goal',d:iso(new Date())});save();render();vib(12);if(g.saved>=g.target&&s>0)toast('Goal reached: '+g.n);goalSheet(id)}});
+    if(k==='in'||k==='out')amount({title:g.n,sub:(k==='in'?'From ':'Back to ')+D.acc[mainK()].name,c:g.c||'#0a84ff',ic:'goal',btnc:k==='in'?'#30d158':'#0a84ff',onDone:a=>{const s=k==='in'?a:-Math.min(a,g.saved);g.saved=Math.round((g.saved+s)*100)/100;D.acc[mainK()].bal-=s;D.acc[mainK()].tx.push({id:uid(),a:-s,r:(s>0?'To ':'From ')+g.n,cat:'goal',d:iso(new Date())});save();render();vib(12);if(g.saved>=g.target&&s>0)toast('Goal reached: '+g.n);goalSheet(id)}});
     if(k==='edit')goalEdit(g);
     if(k==='del'&&confirm('Delete '+g.n+'? The money already saved stays counted in your accounts.')){D.goals=D.goals.filter(y=>y.id!==id);save();closeSheet();render()}}}
 function goalEdit(g){const isNew=!g;g=g||{id:uid(),n:'',target:0,saved:0,c:colorOf(String(Date.now())),img:null};
@@ -522,10 +545,11 @@ $('ob').addEventListener('click',e=>{const b=e.target.closest('[data-ob],[data-p
 document.addEventListener('click',e=>{if(e.target.closest('#shb .kp,#pv-lock,#pv-sheet'))return;const t=e.target.closest('[data-tab],[data-act]');if(!t)return;
   if(t.dataset.tab&&!t.dataset.act){show(t.dataset.tab);return}
   const a=t.dataset.act;
+  if(a==='space'){swSpace(t.dataset.k||(RT.cur==='personal'?'bank':'personal'));return}
   if(a==='ob')obStart();
   else if(a==='mprev'||a==='mnext'){VM=new Date(VM.getFullYear(),VM.getMonth()+(a==='mnext'?1:-1),1);ST.selDay=null;render()}
   else if(a==='bm'){ST.bm=ST.bm==='planned'?'actual':'planned';vib(5);render()}
-  else if(a==='accsw'){ST.acc=ST.acc==='personal'?'bank':'personal';vib(5);render()}
+  else if(a==='accsw'){const AK=Object.keys(D.acc);ST.acc=AK[(AK.indexOf(ST.acc)+1)%AK.length];vib(5);render()}
   else if(a==='acc'){ST.acc=t.dataset.k;show('accounts')}
   else if(a==='accbud'){const A=D.acc[ST.acc];amount({title:A.name+' budget',sub:'Per month',ic:'wallet',c:'#0a84ff',val:A.budget||'',allowZero:true,onDone:v=>{A.budget=v;save();render()}})}
   else if(a==='item')editItem(t.dataset.kind,t.dataset.id);
@@ -554,7 +578,7 @@ show('home');
 
 <script>
 (function(){
-  var APP='vault', KEYS=['vault','vault2'], K='pin_'+APP+'_';
+  var APP='vault', KEYS=['vault','vault2','vault3'], K='pin_'+APP+'_';
   var root=document.documentElement;
   function $(id){return document.getElementById(id);}
   function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
