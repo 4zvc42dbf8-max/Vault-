@@ -250,6 +250,26 @@ body[data-sp=bank] .spc .d,#side-sp .d.bank{background:#0a84ff;box-shadow:0 0 10
 .accs.one{grid-template-columns:1fr!important}
 #side-sp{display:flex;flex-direction:column;gap:4px;margin:0 0 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 @media (min-width:900px){.spc{display:none}}
+
+.glob{padding:18px!important;background:radial-gradient(120% 90% at 0% 0%,rgba(48,209,88,.16),transparent 60%),radial-gradient(120% 90% at 100% 100%,rgba(10,132,255,.18),transparent 60%),var(--card)!important}
+.glob .gh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.glob .gv{font-size:38px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin-top:2px}
+.glob .gh em{font-style:normal;font-weight:700;font-size:15px;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.glob .gh em small{color:var(--muted);font-weight:500;font-size:12px;margin-top:2px}
+.glob .gbar{display:flex;gap:3px;height:6px;border-radius:3px;overflow:hidden;margin:14px 0 12px}
+.glob .gbar i{display:block;border-radius:3px}.glob .gbar .personal{background:#30d158}.glob .gbar .bank{background:#0a84ff}
+.glob .gs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.glob .gs button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:11px 12px;border-radius:16px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);text-align:left;transition:transform .15s,background .2s}
+.glob .gs button:active{transform:scale(.97)}
+.glob .gs button.on{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.22)}
+.glob .gs span{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:600}
+.glob .gs .d{width:7px;height:7px;border-radius:50%;background:#30d158}.glob .gs .bank .d{background:#0a84ff}
+.glob .gs b{font-size:18px;font-weight:750;letter-spacing:-.02em}
+.glob .gs small{font-size:12px;font-weight:600}
+body{background:radial-gradient(90% 40% at 50% -10%,rgba(48,209,88,.13),transparent 70%) fixed,#000;transition:background .4s}
+body[data-sp=bank]{background:radial-gradient(90% 40% at 50% -10%,rgba(10,132,255,.16),transparent 70%) fixed,#000}
+.container{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+#side .tot{padding:12px;margin-top:auto;border-top:1px solid var(--line);color:var(--muted);font-size:13px}#side .tot b{display:block;color:var(--text);font-size:20px;margin-top:4px}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -397,17 +417,19 @@ let pillI=-1;function movePill(anim){const nv=$('nav'),p=nv.querySelector('.pill
 addEventListener('resize',()=>movePill(false));
 
 /* ---------- renders ---------- */
-function spDraw(){const e=$('spc');if(e)e.innerHTML='<i class="d"></i><span>'+SPN[RT.cur]+'</span><i class="dots"><b class="'+(RT.cur==='personal'?'on':'')+'"></b><b class="'+(RT.cur==='bank'?'on':'')+'"></b></i>';document.body.dataset.sp=RT.cur;const sd=$('side-sp');if(sd)sd.innerHTML=['personal','bank'].map(k=>'<button data-act="space" data-k="'+k+'" class="'+(k===RT.cur?'on':'')+'"><i class="d '+k+'"></i>'+SPN[k]+'</button>').join('')}
+function spDraw(){const e=$('spc');if(e)e.innerHTML='<i class="d"></i><span>'+SPN[RT.cur]+'</span><i class="dots"><b class="'+(RT.cur==='personal'?'on':'')+'"></b><b class="'+(RT.cur==='bank'?'on':'')+'"></b></i>';document.body.dataset.sp=RT.cur;{let st=document.querySelector('#side .tot');const sd=$('side');if(sd){if(!st){st=document.createElement('div');st.className='tot';sd.appendChild(st)}st.innerHTML='All accounts<b class="num">'+fmt(sum(['personal','bank'],k=>sum(Object.values(RT.sp[k].acc),a=>a.bal)))+'</b>'}}const sd=$('side-sp');if(sd)sd.innerHTML=['personal','bank'].map(k=>'<button data-act="space" data-k="'+k+'" class="'+(k===RT.cur?'on':'')+'"><i class="d '+k+'"></i>'+SPN[k]+'</button>').join('')}
 function swSpace(k,quiet){if(k===RT.cur||!RT.sp[k])return;RT.cur=k;D=RT.sp[k];ST.acc=mainK();ST.selDay=null;save();vib(8);spDraw();const c=document.querySelector('.container');if(!quiet&&c){c.classList.remove('spin');void c.offsetWidth;c.classList.add('spin')}render()}
 function render(){spDraw();({home:rHome,budget:rBudget,cal:rCal,goals:rGoals,accounts:rAcc})[TAB]();$('mlab').textContent=MN[VM.getMonth()].slice(0,3)+' '+VM.getFullYear();rollAll()}
 const hasPlan=()=>D.plan.income.length>0;
 
 function rHome(){const M=month(new Date(TODAY.getFullYear(),TODAY.getMonth(),1));let h='<div class="wgrid">';
+  {const m=mkey(TODAY),tb=k=>sum(Object.values(RT.sp[k].acc),a=>a.bal),mv=k=>sum(Object.values(RT.sp[k].acc).flatMap(a=>a.tx).filter(t=>t.d&&t.d.startsWith(m)),t=>t.a),G=tb('personal')+tb('bank'),GM=mv('personal')+mv('bank');
+   h+='<div class="card span glob"><div class="gh"><div><div class="lbl">All accounts</div><div class="num gv">'+rd('gt',fmt(G))+'</div></div><em class="'+(GM>=0?'green':'red')+'">'+(GM>=0?'+':'')+fmt(GM)+'<small>this month</small></em></div><div class="gbar">'+['personal','bank'].map(k=>'<i class="'+k+'" style="flex:'+Math.max(0.0001,tb(k))+'"></i>').join('')+'</div><div class="gs">'+['personal','bank'].map(k=>{const v=mv(k);return '<button data-act="space" data-k="'+k+'" class="'+k+(k===RT.cur?' on':'')+'"><span><i class="d"></i>'+SPN[k]+'</span><b class="num">'+fmt(tb(k))+'</b><small class="'+(v>=0?'green':'red')+'">'+(v>=0?'+':'')+fmt(v)+'</small></button>'}).join('')+'</div></div>'}
   if(!hasPlan()){h+='<div class="card span" style="text-align:center;padding:26px 18px"><div class="lbl" style="justify-content:center">Your month</div><div style="font-size:22px;font-weight:750;letter-spacing:-.01em">Build your month in 2 minutes</div><div class="sub" style="margin:6px 0 4px">Income, fixed charges, subscriptions, then a budget per group. Vault shows what is left, day by day.</div><button class="btn pri" data-act="ob">Start</button></div>'}
   else{const f=M.varP?M.varA/M.varP:0,left=M.leftVar;
     h+='<div class="card span" style="text-align:center"><div class="lbl" style="justify-content:center">Left to spend · '+MN[TODAY.getMonth()]+'</div>'+meter(1-f,left<0?'#ff453a':f>.85?'#ff9f0a':'#30d158','<b class="num">'+rd('hl',fmt0(left))+'</b><small>of '+fmt0(M.varP)+'</small><em>'+M.daysLeft+' days left</em>')+
       '<div class="two"><div class="st"><small>Per day</small><b class="num'+(left<0?' red':'')+'">'+fmt0(left/Math.max(1,M.daysLeft))+'</b></div><div class="st"><small>Saving this month</small><b class="num '+(M.saveA>=0?'green':'red')+'">'+fmt0(M.saveP)+'</b></div></div></div>'}
-  {const AK=Object.keys(D.acc);h+='<div><div class="accs'+(AK.length<2?' one':'')+'">'+AK.map(k=>'<button class="acc" data-act="acc" data-k="'+k+'"><small>'+esc(D.acc[k].name)+'</small><b class="num">'+fmt(D.acc[k].bal)+'</b>'+accMonth(k)+'</button>').join('')+'</div>'+(AK.length<2?'<div class="card"><div class="lbl">This month</div><div class="sub">'+(M.gains?'<span class="green">+'+fmt(M.gains)+'</span> in · ':'')+'<span class="red">−'+fmt(M.varA)+'</span> spent</div></div></div>':'')}
+  {const AK=Object.keys(D.acc);if(AK.length>1)h+='<div><div class="accs">'+AK.map(k=>'<button class="acc" data-act="acc" data-k="'+k+'"><small>'+esc(D.acc[k].name)+'</small><b class="num">'+fmt(D.acc[k].bal)+'</b>'+accMonth(k)+'</button>').join('')+'</div>'}
   if(Object.keys(D.acc).length>1)h+='<div class="card"><div class="lbl">Total<span class="r num" style="font-size:17px;color:var(--text)">'+fmt(total())+'</span></div><div class="sub">'+(M.gains?'<span class="green">+'+fmt(M.gains)+'</span> in · ':'')+'<span class="red">−'+fmt(M.varA)+'</span> spent this month</div></div></div>';
   if(hasPlan()){const up=upcoming(4);h+='<div class="card"><div class="lbl">Coming up<button class="link r" data-tab="cal">Calendar</button></div>'+(up.length?up.map(evRow).join(''):'<div class="empty">Nothing else this month</div>')+'</div>'}
   if(D.goals.length){const g=D.goals[0];h+='<div class="card"><div class="lbl">Goal<button class="link r" data-tab="goals">All goals</button></div><button class="mini" data-act="goal" data-id="'+g.id+'" style="width:100%;border:0;background:none;text-align:left"><span class="ph" style="--c:'+(g.c||'#0a84ff')+'">'+(g.img?'<img alt="" src="'+g.img+'">':'')+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:17px">'+esc(g.n)+'</b><span class="sub num">'+fmt0(g.saved)+' of '+fmt0(g.target)+'</span><span class="bar" style="--c:var(--green)"><i style="width:'+Math.min(100,g.saved/Math.max(1,g.target)*100)+'%"></i></span></span></button></div>'}
