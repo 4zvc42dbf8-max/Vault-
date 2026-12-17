@@ -582,7 +582,21 @@ const colorOf=name=>{if(SUBC[name])return SUBC[name];let h=0;for(const ch of Str
 /* ---------- data (keeps the old Vault data) ---------- */
 /* two separate spaces (Personal, Bank): each has its own account, month plan, budgets, goals and calendar */
 const SPN={personal:'Personal',bank:'Bank'};
-let RT=loadRoot(),D=RT.sp[RT.cur];
+/* v18: repair data left broken by older versions: amounts saved as text, missing or odd dates, auto copies counted twice */
+function repairRoot(R){let n=0;const num=v=>{if(typeof v==='number')return isFinite(v)?v:0;const x=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.'));n++;return isFinite(x)?x:0};
+  const okD=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d);
+  ['personal','bank'].forEach(k=>{const sp=R.sp&&R.sp[k];if(!sp)return;
+    Object.values(sp.acc||{}).forEach(A=>{if(typeof A.bal!=='number'||!isFinite(A.bal))A.bal=num(A.bal);if(A.budget!=null&&typeof A.budget!=='number')A.budget=num(A.budget);
+      A.tx=(Array.isArray(A.tx)?A.tx:[]).filter(t=>t&&typeof t==='object');
+      A.tx.forEach(t=>{if(typeof t.a!=='number'||!isFinite(t.a))t.a=num(t.a);if(!okD(t.d)){const m=String(t.d||'').match(/(\d{4})-(\d{1,2})-(\d{1,2})/);t.d=m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):(t.ts?new Date(t.ts).toISOString().slice(0,10):new Date().toISOString().slice(0,10));n++}});
+      /* an automatic monthly copy made in the same month as the original was counted twice: remove it and give its amount back */
+      A.tx=A.tx.filter(t=>{if(!t.auto)return true;const mk=String(t.d).slice(0,7);if(A.tx.some(o=>o!==t&&!o.auto&&o.rec&&o.r===t.r&&o.a===t.a&&String(o.d).slice(0,7)===mk)){A.bal=Math.round((A.bal-t.a)*100)/100;n++;return false}return true});
+      const seen=new Set();A.tx=A.tx.filter(t=>{if(!t.auto)return true;const key=t.r+'|'+t.a+'|'+t.d;if(seen.has(key)){n++;return false}seen.add(key);return true});
+      A.tx.sort((x,y)=>(x.d||'')<(y.d||'')?-1:(x.d||'')>(y.d||'')?1:0)});
+    const P=sp.plan||{};['income','fixed','subs','later'].forEach(q=>{P[q]=(Array.isArray(P[q])?P[q]:[]).filter(x=>x&&typeof x==='object');P[q].forEach(x=>{if(typeof x.amt!=='number'||!isFinite(x.amt))x.amt=num(x.amt);if(q!=='later'&&(!x.day||!isFinite(+x.day)))x.day=1})});
+    (P.groups||[]).forEach(g=>{if(typeof g.b!=='number'||!isFinite(g.b))g.b=num(g.b)})});
+  return n}
+let RT=loadRoot();{const n=repairRoot(RT);if(n){try{localStorage.setItem('vault3',JSON.stringify(RT))}catch(e){}window.__repaired=n}}let D=RT.sp[RT.cur];
 /* goals are shared by both spaces: money can come from Personal or Bank */
 function shareGoals(R){if(!Array.isArray(R.goals)){R.goals=[];['personal','bank'].forEach(k=>{const sp=R.sp[k];(Object.getOwnPropertyDescriptor(sp,'goals')&&Array.isArray(sp.goals)?sp.goals:[]).forEach(g=>{g.by=g.by||{personal:0,bank:0};if(!g.by.personal&&!g.by.bank)g.by[k]=+g.saved||0;R.goals.push(g)})})}
   R.goals.forEach(g=>{g.by=g.by||{personal:+g.saved||0,bank:0};g.saved=Math.round(((+g.by.personal||0)+(+g.by.bank||0))*100)/100});
@@ -603,7 +617,7 @@ function load(){
   return d}
 function save(){try{localStorage.setItem('vault3',JSON.stringify(RT))}catch(e){toast('Storage is full: export a backup and remove goal photos')}}
 /* monthly repeats: every transaction marked monthly is copied once at the start of each new month */
-(function(){const m=mkey(new Date());let ch=0;['personal','bank'].forEach(sk=>{const D=RT.sp[sk];Object.keys(D.acc).forEach(k=>{const A=D.acc[k];if(D.lastRec[k]===m)return;A.tx.filter(t=>t.rec).forEach(t=>{A.bal+=t.a;A.tx.push({id:uid(),a:t.a,r:t.r,cat:t.cat,rec:false,auto:1,d:m+'-01'})});D.lastRec[k]=m;ch=1})});if(ch)save()})();
+(function(){const m=mkey(new Date());let ch=0;['personal','bank'].forEach(sk=>{const D=RT.sp[sk];Object.keys(D.acc).forEach(k=>{const A=D.acc[k];D.lastRec=D.lastRec||{};if(!D.lastRec[k]){D.lastRec[k]=m;ch=1;return}if(D.lastRec[k]===m)return;A.tx.filter(t=>t.rec).forEach(t=>{A.bal+=t.a;A.tx.push({id:uid(),a:t.a,r:t.r,cat:t.cat,rec:false,auto:1,d:m+'-01'})});D.lastRec[k]=m;ch=1})});if(ch)save()})();
 
 /* ---------- month maths ---------- */
 const TODAY=new Date();let VM=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);
