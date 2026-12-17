@@ -502,6 +502,46 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .mio span:not(.green){color:var(--out)}
 .hero2{position:relative}.hrf{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
 .hrf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.hrf.spin svg{animation:hrs .6s ease}@keyframes hrs{to{transform:rotate(360deg)}}
+.lst{padding:16px 18px 12px!important}
+.lsth{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}.lsth small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffd60a}.lsth b{font-size:15px;color:var(--muted)}
+.lrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.lck{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:none;flex:none;display:grid;place-items:center;padding:0}
+.lck.on{background:#ffd60a;border-color:#ffd60a}.lck.on:after{content:'';width:9px;height:5px;border:solid #000;border-width:0 0 2px 2px;transform:rotate(-45deg) translate(1px,-1px)}
+.lnm{flex:1;min-width:0;display:flex;align-items:center;gap:8px;border:0;background:none;padding:0;text-align:left;color:var(--text);font:inherit}
+.lnm b{font-size:15px;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lnm .need{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#ff9f0a;background:rgba(255,159,10,.15);padding:2px 6px;border-radius:999px;flex:none}
+.lp{color:var(--muted);font-size:14px;flex:none}
+.lrow.dn .lnm b{text-decoration:line-through;color:var(--muted)}
+.llog{border:0;border-radius:999px;background:rgba(255,69,58,.15);color:#ff6b5e;font:600 12px inherit;padding:5px 10px;flex:none}
+.ladd{display:flex;gap:6px;margin-top:10px}.ladd input{min-width:0;border:0;border-radius:12px;background:rgba(255,255,255,.06);color:var(--text);padding:10px 12px;font:15px -apple-system,system-ui;outline:none}
+.ladd input[name=t]{flex:1}.ladd input[name=p]{width:62px;text-align:right}
+.ladd button{width:40px;border:0;border-radius:12px;background:#ffd60a;color:#000;font-size:22px;font-weight:600;flex:none}
+.lclr{display:block;margin:10px auto 0;font-size:13px}
+.ltf{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}.ltf input{border:0;border-radius:14px;background:rgba(255,255,255,.07);color:var(--text);padding:13px 14px;font:16px -apple-system,system-ui;outline:none}
+.lneed{display:flex;justify-content:space-between;align-items:center;width:100%;border:0;border-radius:14px;background:rgba(255,255,255,.05);color:var(--text);padding:13px 14px;font:600 15px inherit;margin-bottom:10px}.lneed small{font-weight:500;color:var(--muted);font-size:12px}.lneed.on{background:rgba(255,159,10,.15);color:#ff9f0a}
+.btn.red{background:rgba(255,69,58,.15);color:#ff6b5e}
+
+/* v22: settings as grouped lists */
+#pv-sheet .pv-box{background:#141417!important;padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 22px)!important;border-radius:28px 28px 0 0!important}
+.pv-top{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 14px}.pv-top b{font-size:20px;font-weight:750}
+.pv-done{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:999px;padding:8px 16px;font:600 15px inherit}
+.pv-g{background:rgba(255,255,255,.055);border-radius:18px;overflow:hidden;margin-bottom:12px}
+.pv-row{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--text,#fff);text-align:left;padding:12px 14px;font:inherit;position:relative}
+.pv-row+.pv-row:before{content:'';position:absolute;top:0;left:58px;right:0;height:1px;background:rgba(255,255,255,.07)}
+.pv-row>i{width:32px;height:32px;border-radius:9px;background:var(--c);display:grid;place-items:center;flex:none}
+.pv-row>i svg{width:17px;height:17px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pv-row span{flex:1;min-width:0}.pv-row b{display:block;font-size:16px;font-weight:600}.pv-row small{display:block;font-size:12.5px;color:var(--muted,#8e8e93);margin-top:1px}
+.pv-row .chv{width:16px;height:16px;fill:none;stroke:rgba(255,255,255,.3);stroke-width:2.2;flex:none}
+#pv-rmpin b{color:#ff6b5e}
+.pv-foot{text-align:center;font-size:12px;color:var(--muted,#8e8e93);margin:4px 0 0}
+/* v22: one + in the bar, nothing floating over the lists */
+.fab{display:none!important}
+.nav .nb-add{position:relative;z-index:2;flex:none;width:54px;height:54px;margin:-1px 4px 0;border:0;border-radius:50%;background:linear-gradient(180deg,#fff,#dcdce2);color:#000;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 0 4px rgba(22,22,26,.9);align-self:center}
+.nav .nb-add svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.nav .nb-add:active{transform:scale(.93)}
+/* v22: month switch gets its own line, the space keeps its name */
+@media (max-width:700px){header{flex-wrap:wrap}header #mon:not(.hidden){order:10;flex-basis:100%;justify-content:center;margin:6px 0 2px}}
+@media (max-width:700px){header:has(.mon:not(.hidden)) .spc span{display:inline!important}}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -516,22 +556,13 @@ body.dragging{user-select:none;-webkit-user-select:none}
 </div>
 <div id="pv-sheet">
   <div class="pv-box">
-    <div class="pv-h">Your month</div>
-    <div class="pv-note">Income, fixed charges, subscriptions and budgets per group.</div>
-    <button class="pv-btn" id="pv-plan">Set up my month again</button>
-    <div class="pv-h">PIN lock</div>
-    <div class="pv-note" id="pv-pinstate"></div>
-    <button class="pv-btn" id="pv-setpin">Set PIN</button>
-    <button class="pv-btn danger" id="pv-rmpin" style="display:none">Remove PIN</button>
-    <div class="pv-h">Reminders</div>
-    <div class="pv-note">Copies your bills, subscriptions and planned spendings. Paste it to Claude to get them in Reminders and Calendar.</div>
-    <button class="pv-btn" id="pv-rem">Copy for Claude</button>
-    <div class="pv-h">Backup</div>
-    <div class="pv-note">Your data only lives on this device. Save a backup file (for example to Files) so you can restore it if the data is ever erased.</div>
-    <button class="pv-btn" id="pv-export">Export backup</button>
-    <button class="pv-btn" id="pv-import">Import backup</button>
+    <div class="pv-top"><b>Settings</b><button class="pv-done" id="pv-close">Done</button></div>
+    <div class="pv-g"><button class="pv-row" id="pv-plan"><i style="--c:#0a84ff"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i><span><b>Set up my month</b><small>Income, charges, budgets</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="pv-g"><button class="pv-row" id="pv-setpin"><i style="--c:#30d158"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><span><b>Set PIN</b><small><span id="pv-pinstate"></span></small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="pv-row" id="pv-rmpin" style="display:none"><i style="--c:#ff453a"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></i><span><b>Remove PIN</b></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="pv-g"><button class="pv-row" id="pv-rem"><i style="--c:#ff9f0a"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/></svg></i><span><b>Copy for Claude</b><small>Bills and plans into Reminders and Calendar</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="pv-g"><button class="pv-row" id="pv-export"><i style="--c:#64d2ff"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 9l5-5 5 5M5 19h14"/></svg></i><span><b>Export backup</b><small>Save your data to Files</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="pv-row" id="pv-import"><i style="--c:#64d2ff"><svg viewBox="0 0 24 24"><path d="M12 15V4M7 10l5 5 5-5M5 19h14"/></svg></i><span><b>Import backup</b><small>Restore from a file</small></span><svg class="chv" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>
     <input type="file" id="pv-file" accept="application/json,.json" style="display:none">
-    <button class="pv-btn" id="pv-close" style="margin-top:16px">Close</button>
+    <p class="pv-foot">Your data only lives on this device.</p>
   </div>
 </div>
 
@@ -692,6 +723,12 @@ function rHome(){let h='<div class="wgrid">';const mn=MN[TODAY.getMonth()];
     '<div class="eq"><span class="in"><i>In</i><b class="num">+'+fmt(inn)+'</b></span><span class="out"><i>Out</i><b class="num">−'+fmt(out)+'</b></span></div>'+
     (rest.length?'<div class="eom"><span>End of month, after what\'s still planned</span><b class="num '+(end<0?'red':'')+'">'+(end<0?'−':'')+fmt(Math.abs(end))+'</b></div>':'')+'</div>';
   {const AK=Object.keys(D.acc),bal=sum(Object.values(D.acc),x=>x.bal);h+='<button class="card span hbal" data-act="gotab" data-t="accounts"><span><small>Balance'+(AK.length>1?' · '+AK.length+' accounts':' · '+esc(D.acc[AK[0]].name))+'</small><b class="num '+(bal<0?'red':'')+'">'+fmt(bal)+'</b></span>'+(AK.length>1?'<span class="hbl">'+AK.map(k=>'<em>'+esc(D.acc[k].name)+' <b class="num">'+fmt0(D.acc[k].bal)+'</b></em>').join('')+'</span>':'')+SV('back')+'</button>'}
+  /* the list: what you need or want to buy */
+  {RT.list=Array.isArray(RT.list)?RT.list:[];const L=RT.list,open=L.filter(x=>!x.d),done=L.filter(x=>x.d),tot=sum(open.filter(x=>x.p>0),x=>x.p);
+   h+='<div class="card span lst"><div class="lsth"><small>My list'+(open.length?' · '+open.length:'')+'</small>'+(tot?'<b class="num">≈ '+fmt0(tot)+'</b>':'')+'</div>'+
+    open.map(x=>'<div class="lrow"><button class="lck" data-act="lck" data-id="'+x.id+'" aria-label="Got it"></button><button class="lnm" data-act="lit" data-id="'+x.id+'"><b>'+esc(x.t)+'</b>'+(x.n?'<i class="need">need</i>':'')+'</button>'+(x.p>0?'<span class="num lp">'+fmt0(x.p)+'</span>':'')+'</div>').join('')+
+    done.map(x=>'<div class="lrow dn"><button class="lck on" data-act="lck" data-id="'+x.id+'" aria-label="Not yet"></button><button class="lnm" data-act="lit" data-id="'+x.id+'"><b>'+esc(x.t)+'</b></button>'+(x.p>0&&!x.logged?'<button class="llog" data-act="llog" data-id="'+x.id+'">Log −'+fmt0(x.p)+'</button>':'')+'</div>').join('')+
+    '<form class="ladd" data-lf="1"><input name="t" placeholder="Something to buy" enterkeyhint="done" autocomplete="off"><input name="p" inputmode="decimal" placeholder="€" autocomplete="off"><button aria-label="Add">+</button></form>'+(done.length?'<button class="link lclr" data-act="lclr">Clear what you got</button>':'')+'</div>'}
   if(rest.length)h+='<div class="card"><div class="lbl">Still to come · '+mn+'<button class="link r" data-tab="cal">Calendar</button></div>'+rest.map(e=>evRow(Object.assign({mo:0},e))).join('')+'</div>';
   else if(hasPlan()){const up=upcoming(3);if(up.length)h+='<div class="card"><div class="lbl">Next month<button class="link r" data-tab="cal">Calendar</button></div>'+up.map(evRow).join('')+'</div>'}
   h+='<div class="card span spm"><div class="lbl">This month · '+L.length+' line'+(L.length===1?'':'s')+'</div>'+(L.length?L.map(t=>t.pl?plRow(t):txRow(t)).join(''):'<div class="empty">Nothing yet this month</div>')+'</div>';
@@ -721,6 +758,9 @@ function byMonth(L,row){return groupM(L).map(g=>'<div class="mhd"><span>'+(g.k==
 /* home: everything spent this month, across the accounts of this space */
 function spentMonth(mk){const m=mk||mkey(TODAY),L=[];Object.keys(D.acc).forEach(k=>D.acc[k].tx.forEach((t,i)=>{if(t.d&&t.d.startsWith(m)&&t.cat!=='move'&&t.cat!=='goal')L.push(Object.assign({acc:k,i},t))}));
   repItems(m,true).forEach(t=>L.push(t));return L.sort((a,b)=>String(b.d).localeCompare(String(a.d)))}
+
+document.addEventListener('submit',e=>{const f=e.target.closest&&e.target.closest('[data-lf]');if(!f)return;e.preventDefault();const t=f.t.value.trim();if(!t)return;const p=Math.max(0,parseFloat(String(f.p.value).replace(',','.'))||0);
+  RT.list=Array.isArray(RT.list)?RT.list:[];const nd=/^!|^need\b|^besoin\b/i.test(t);RT.list.unshift({id:Math.random().toString(36).slice(2,9),t:t.replace(/^!\s*|^(need|besoin)\s*:?\s*/i,'')||t,p,n:nd});save();vib(8);render();setTimeout(()=>{const i=document.querySelector('.ladd input[name="t"]');i&&i.focus()},60)},true);
 function txRow(t){const g=t.cat==='move'?{ic:'swap',c:'#64d2ff'}:t.a<0?(t.cat==='goal'?{ic:'goal',c:'#64d2ff'}:gOf(t.cat)):{ic:'coin',c:'#30d158'};const dd=t.d?new Date(t.d+'T12:00'):null;
   return '<div class="row tx'+(t.rec||t.auto?' rep':'')+'" data-c="'+t.acc+'" data-i="'+t.i+'">'+tile(g.ic,g.c)+'<div class="nm"><b>'+esc(t.r||(t.a<0?'Spending':'Gain'))+'</b><small>'+(dd?dd.getDate()+' '+MN[dd.getMonth()].slice(0,3):'')+' · '+D.acc[t.acc].name+(t.rec?' · monthly':'')+'</small></div><div class="am num '+(t.a>=0?'green':'')+'">'+(t.a>=0?'+':'−')+fmt(Math.abs(t.a))+'</div></div>'}
 
@@ -993,6 +1033,14 @@ document.addEventListener('click',e=>{if(e.target.closest('#shb .kp,#pv-lock,#pv
   if(a==='space'){swSpace(t.dataset.k||(RT.cur==='personal'?'bank':'personal'));return}
   if(a==='ob')obStart();
   else if(a==='mprev'||a==='mnext'){VM=new Date(VM.getFullYear(),VM.getMonth()+(a==='mnext'?1:-1),1);ST.selDay=null;render()}
+  else if(a==='lck'){const x=(RT.list||[]).find(z=>z.id===t.dataset.id);if(x){x.d=!x.d;save();vib(10);render()}}
+  else if(a==='lclr'){RT.list=(RT.list||[]).filter(z=>!z.d);save();render()}
+  else if(a==='llog'){const x=(RT.list||[]).find(z=>z.id===t.dataset.id);if(x){x.logged=1;save();quick({t:'minus',r:x.t,a:String(x.p)})}}
+  else if(a==='lit'){const x=(RT.list||[]).find(z=>z.id===t.dataset.id);if(!x)return;const b=sheet('<div class="sht">Item</div><div class="ltf"><input id="li-t" value="'+esc(x.t)+'" placeholder="Name"><input id="li-p" inputmode="decimal" value="'+(x.p||'')+'" placeholder="Price (€)"></div><button class="lneed'+(x.n?' on':'')+'" id="li-n">'+(x.n?'A need':'A want')+'<small>tap to switch</small></button><button class="btn pri" id="li-s">Save</button>'+(x.p>0?'<button class="btn" id="li-l">Bought: log −'+fmt0(x.p)+'</button>':'')+'<button class="btn red" id="li-d">Delete</button>');
+    let nd=!!x.n;$('li-n').onclick=()=>{nd=!nd;$('li-n').classList.toggle('on',nd);$('li-n').firstChild.textContent=nd?'A need':'A want'};
+    $('li-s').onclick=()=>{x.t=$('li-t').value.trim()||x.t;x.p=Math.max(0,parseFloat(String($('li-p').value).replace(',','.'))||0);x.n=nd;save();closeSheet();render()};
+    if($('li-l'))$('li-l').onclick=()=>{x.d=1;x.logged=1;save();closeSheet();setTimeout(()=>quick({t:'minus',r:x.t,a:String(x.p)}),260)};
+    $('li-d').onclick=()=>{RT.list=RT.list.filter(z=>z!==x);save();closeSheet();render()}}
   else if(a==='recount'){try{RT=loadRoot();repairRoot(RT);RT.cur=RT.cur||'personal';D=RT.sp[RT.cur];save()}catch(e){}vib(12);render();{const r=document.querySelector('.hrf');if(r)r.classList.add('spin')}const L=spentMonth(),i0=sum(L.filter(x=>x.a>0),x=>x.a),o0=-sum(L.filter(x=>x.a<0),x=>x.a);toast(MN[TODAY.getMonth()]+' recounted · +'+fmt0(i0)+'  −'+fmt0(o0))}
   else if(a==='bm'){ST.bm=ST.bm==='planned'?'actual':'planned';vib(5);render()}
   else if(a==='accsw'){const AK=Object.keys(D.acc);ST.acc=AK[(AK.indexOf(ST.acc)+1)%AK.length];vib(5);render()}
@@ -1128,8 +1176,8 @@ show('home');
   }
   var sheet=$('pv-sheet'), setB=$('pv-setpin'), rmB=$('pv-rmpin'), stateEl=$('pv-pinstate');
   function refresh(){
-    if(has()){stateEl.textContent='PIN is on. The app locks after 30 seconds away.';setB.textContent='Change PIN';rmB.style.display='';}
-    else{stateEl.textContent='No PIN set. Anyone who opens this app can see your data.';setB.textContent='Set PIN';rmB.style.display='none';}
+    if(has()){stateEl.textContent='On · locks after 30 s away';setB.querySelector('b').textContent='Change PIN';rmB.style.display='';}
+    else{stateEl.textContent='Off · anyone can open the app';setB.querySelector('b').textContent='Set PIN';rmB.style.display='none';}
   }
   setB.addEventListener('click',function(){if(has())verifyThen(newPin);else newPin();});
   rmB.addEventListener('click',function(){verifyThen(function(){if(confirm('Remove the PIN lock?'))removePin();});});
@@ -1204,5 +1252,9 @@ show('home');
 })();
 </script>
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){try{navigator.serviceWorker.register('./sw.js').catch(function(){});}catch(e){}});}</script>
+<script>
+/* v22: the + sits in the middle of the bar */
+(function(){const put=()=>{const n=document.getElementById('nav');if(!n||n.querySelector('.nb-add'))return;const bs=n.querySelectorAll('.nb');if(bs.length<2)return;const b=document.createElement('button');b.className='nb-add';b.setAttribute('aria-label','Add');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';b.onclick=e=>{e.stopPropagation();const f=document.getElementById('fab');f&&f.click()};bs[Math.floor(bs.length/2)].before(b)};setInterval(put,800);setTimeout(put,100)})();
+</script>
 </body>
 </html>
