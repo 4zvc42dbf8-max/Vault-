@@ -470,6 +470,7 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .abud .bar{height:8px}
 .aall .gbar{display:flex;gap:3px;height:8px;border-radius:4px;overflow:hidden;margin:14px 0 12px}.aall .gbar i{display:block;border-radius:3px}.aall .gbar .personal{background:#30d158}.aall .gbar .bank{background:#0a84ff}.aall .gbar .saved{background:#ffd60a}
 .ibtn svg,.rtag svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spm .spmh .spin{color:var(--green);font-weight:700;font-size:15px}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -645,7 +646,7 @@ function rHome(){const M=month(new Date(TODAY.getFullYear(),TODAY.getMonth(),1))
   {const SVD=sum(RT.goals||[],g=>g.saved),G=sum(['personal','bank'],k=>sum(Object.values(RT.sp[k].acc),a=>a.bal))+SVD;
    h+='<button class="card span hacc" data-act="gotab" data-t="accounts"><span><small>All accounts</small><b class="num">'+rd('gt',fmt(G))+'</b></span><span class="hbar">'+['personal','bank'].map(k=>'<i class="'+k+'" style="flex:'+Math.max(0.0001,sum(Object.values(RT.sp[k].acc),a=>a.bal))+'"></i>').join('')+(SVD>0?'<i class="saved" style="flex:'+SVD+'"></i>':'')+'</span>'+SV('back')+'</button>'}
   if(hasPlan()){const up=upcoming(5);if(up.length){const cm=mkey(TODAY),nm=mkey(new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1));h+='<div class="card"><div class="lbl">Next<button class="link r" data-tab="cal">Calendar</button></div>'+byMonth(up.map(e=>Object.assign({d:(e.mo?nm:cm)+'-01'},e)),evRow)+'</div>'}}
-  {const L=spentMonth(),tot=-sum(L,t=>t.a);h+='<div class="card span spm"><div class="spmh"><div><small>Spent · '+MN[TODAY.getMonth()]+'</small><b class="num">'+fmt(tot)+'</b></div><span>'+L.length+' payment'+(L.length===1?'':'s')+'</span></div>'+(L.length?L.map(t=>t.pl?plRow(t):txRow(t)).join(''):'<div class="empty">Nothing spent yet</div>')+'</div>'}
+  {const L=spentMonth(),out=-sum(L.filter(t=>t.a<0),t=>t.a),inn=sum(L.filter(t=>t.a>0),t=>t.a);h+='<div class="card span spm"><div class="spmh"><div><small>'+MN[TODAY.getMonth()]+'</small><b class="num">−'+fmt(out)+'</b></div>'+(inn?'<span class="spin num">+'+fmt(inn)+' earned</span>':'')+'</div>'+(L.length?L.map(t=>t.pl?plRow(t):txRow(t)).join(''):'<div class="empty">Nothing yet this month</div>')+'</div>'}
   h+='</div>';$('home').innerHTML=h}
 function accMonth(k){const m=mkey(TODAY),v=sum(D.acc[k].tx.filter(t=>t.d&&t.d.startsWith(m)&&t.cat!=='move'),t=>t.a);return '<em class="'+(v>=0?'green':'red')+'">'+(v>=0?'+':'')+fmt(v)+' this month</em>'}
 function upcoming(n){const d=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),td=TODAY.getDate();let L=events(d).filter(e=>e.day>=td).map(e=>Object.assign({mo:0},e));if(L.length<n){const d2=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1);L=L.concat(events(d2).map(e=>Object.assign({mo:1},e)))}return L.slice(0,n)}
@@ -671,8 +672,8 @@ function monthCards(L,row,title){if(!L.length)return '<div class="card"><div cla
 function actHtml(k){return monthCards(actItems(k),t=>t.pl?plRow(t):txRow(t),'Activity · hold to edit')}
 function byMonth(L,row){return groupM(L).map(g=>'<div class="mhd"><span>'+(g.k==='—'?'No date':MYR(g.k))+'</span></div>'+g.L.map(row).join('')).join('')}
 /* home: everything spent this month, across the accounts of this space */
-function spentMonth(){const m=mkey(TODAY),L=[];Object.keys(D.acc).forEach(k=>D.acc[k].tx.forEach((t,i)=>{if(t.d&&t.d.startsWith(m)&&t.a<0&&t.cat!=='move'&&t.cat!=='goal')L.push(Object.assign({acc:k,i},t))}));
-  repItems(m,true).filter(t=>t.a<0).forEach(t=>L.push(t));return L.sort((a,b)=>String(b.d).localeCompare(String(a.d)))}
+function spentMonth(){const m=mkey(TODAY),L=[];Object.keys(D.acc).forEach(k=>D.acc[k].tx.forEach((t,i)=>{if(t.d&&t.d.startsWith(m)&&t.cat!=='move'&&t.cat!=='goal')L.push(Object.assign({acc:k,i},t))}));
+  repItems(m,true).forEach(t=>L.push(t));return L.sort((a,b)=>String(b.d).localeCompare(String(a.d)))}
 function txRow(t){const g=t.cat==='move'?{ic:'swap',c:'#64d2ff'}:t.a<0?(t.cat==='goal'?{ic:'goal',c:'#64d2ff'}:gOf(t.cat)):{ic:'coin',c:'#30d158'};const dd=t.d?new Date(t.d+'T12:00'):null;
   return '<div class="row tx'+(t.rec||t.auto?' rep':'')+'" data-c="'+t.acc+'" data-i="'+t.i+'">'+tile(g.ic,g.c)+'<div class="nm"><b>'+esc(t.r||(t.a<0?'Spending':'Gain'))+'</b><small>'+(dd?dd.getDate()+' '+MN[dd.getMonth()].slice(0,3):'')+' · '+D.acc[t.acc].name+(t.rec?' · monthly':'')+'</small></div><div class="am num '+(t.a>=0?'green':'')+'">'+(t.a>=0?'+':'−')+fmt(Math.abs(t.a))+'</div></div>'}
 
