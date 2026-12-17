@@ -471,6 +471,15 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .aall .gbar{display:flex;gap:3px;height:8px;border-radius:4px;overflow:hidden;margin:14px 0 12px}.aall .gbar i{display:block;border-radius:3px}.aall .gbar .personal{background:#30d158}.aall .gbar .bank{background:#0a84ff}.aall .gbar .saved{background:#ffd60a}
 .ibtn svg,.rtag svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .spm .spmh .spin{color:var(--green);font-weight:700;font-size:15px}
+.hero2{text-align:center;padding:26px 20px 20px!important}
+.hero2>small{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.hero2>b{display:block;font-size:56px;font-weight:800;letter-spacing:-.045em;line-height:1.05;margin:8px 0 18px}
+.hero2 .eq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero2 .eq span{border-radius:16px;padding:12px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:2px}
+.hero2 .eq i{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hero2 .eq b{font-size:20px;font-weight:750}.hero2 .eq .in b{color:var(--green)}
+.hero2 .eom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);text-align:left}
+.hero2 .eom b{color:var(--text);font-size:17px;white-space:nowrap}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -638,17 +647,18 @@ const hasPlan=()=>D.plan.income.length>0;
 
 function globCard(){const m=mkey(TODAY),tb=k=>sum(Object.values(RT.sp[k].acc),a=>a.bal),mv=k=>sum(Object.values(RT.sp[k].acc).flatMap(a=>a.tx).filter(t=>t.d&&t.d.startsWith(m)&&t.cat!=='move'&&t.cat!=='goal'),t=>t.a),SVD=sum(RT.goals||[],g=>g.saved),G=tb('personal')+tb('bank')+SVD;
   return '<div class="card span glob"><button class="gmv" data-act="xfer" aria-label="Move money">'+SV('swap')+'</button><div class="lbl">All accounts</div><div class="num gv">'+rd('gt',fmt(G))+'</div><div class="gbar">'+['personal','bank'].map(k=>'<i class="'+k+'" style="flex:'+Math.max(0.0001,tb(k))+'"></i>').join('')+(SVD>0?'<i class="saved" style="flex:'+SVD+'"></i>':'')+'</div><div class="gs'+(SVD>0?' three':'')+'">'+['personal','bank'].map(k=>{const v=mv(k);return '<button data-act="space" data-k="'+k+'" class="'+k+(k===RT.cur?' on':'')+'"><span><i class="d"></i>'+SPN[k]+'</span><b class="num">'+fmt0(tb(k))+'</b><small class="'+(v>=0?'green':'red')+'">'+(v>=0?'+':'')+fmt0(v)+'</small></button>'}).join('')+(SVD>0?'<button data-act="gotab" data-t="goals" class="saved"><span><i class="d"></i>Saved</span><b class="num">'+fmt0(SVD)+'</b><small>in goals</small></button>':'')+'</div></div>'}
-function rHome(){const M=month(new Date(TODAY.getFullYear(),TODAY.getMonth(),1));let h='<div class="wgrid">';
-  if(!hasPlan()){h+='<div class="card span" style="text-align:center;padding:26px 18px"><div style="font-size:22px;font-weight:750;letter-spacing:-.01em">Build your month</div><div class="sub" style="margin:6px 0 4px">Income, charges, then a budget per group. Two minutes.</div><button class="btn pri" data-act="ob">Start</button></div>'}
-  else{const left=M.leftVar,f=M.base?Math.max(0,M.varA)/M.base:0;
-    h+='<div class="card span hero"><div class="lbl" style="justify-content:center">Left to spend · '+MN[TODAY.getMonth()]+'</div>'+meter(1-f,left<0?'#ff453a':f>.85?'#ff9f0a':'#30d158','<b class="num">'+rd('hl',fmt0(left))+'</b><small>of '+fmt0(M.base)+'</small>')+
-      '<div class="hline"><span><b class="num'+(left<0?' red':'')+'">'+fmt0(left/Math.max(1,M.daysLeft))+'</b> a day</span><i></i><span><b>'+M.daysLeft+'</b> days left</span></div>'+(M.gains>0?'<div class="earned">'+SV('plus')+' '+fmt0(M.gains)+' earned this month, added to it</div>':'')+'</div>'}
-  {const SVD=sum(RT.goals||[],g=>g.saved),G=sum(['personal','bank'],k=>sum(Object.values(RT.sp[k].acc),a=>a.bal))+SVD;
-   h+='<button class="card span hacc" data-act="gotab" data-t="accounts"><span><small>All accounts</small><b class="num">'+rd('gt',fmt(G))+'</b></span><span class="hbar">'+['personal','bank'].map(k=>'<i class="'+k+'" style="flex:'+Math.max(0.0001,sum(Object.values(RT.sp[k].acc),a=>a.bal))+'"></i>').join('')+(SVD>0?'<i class="saved" style="flex:'+SVD+'"></i>':'')+'</span>'+SV('back')+'</button>'}
-  if(hasPlan()){const up=upcoming(5);if(up.length){const cm=mkey(TODAY),nm=mkey(new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1));h+='<div class="card"><div class="lbl">Next<button class="link r" data-tab="cal">Calendar</button></div>'+byMonth(up.map(e=>Object.assign({d:(e.mo?nm:cm)+'-01'},e)),evRow)+'</div>'}}
-  {const L=spentMonth(),out=-sum(L.filter(t=>t.a<0),t=>t.a),inn=sum(L.filter(t=>t.a>0),t=>t.a);h+='<div class="card span spm"><div class="spmh"><div><small>'+MN[TODAY.getMonth()]+'</small><b class="num">−'+fmt(out)+'</b></div>'+(inn?'<span class="spin num">+'+fmt(inn)+' earned</span>':'')+'</div>'+(L.length?L.map(t=>t.pl?plRow(t):txRow(t)).join(''):'<div class="empty">Nothing yet this month</div>')+'</div>'}
+function rHome(){let h='<div class="wgrid">';const mn=MN[TODAY.getMonth()];
+  if(!hasPlan()&&!Object.values(D.acc).some(a=>a.tx.length)){h+='<div class="card span" style="text-align:center;padding:26px 18px"><div style="font-size:22px;font-weight:750;letter-spacing:-.01em">Build your month</div><div class="sub" style="margin:6px 0 4px">Income, charges, then a budget per group. Two minutes.</div><button class="btn pri" data-act="ob">Start</button></div>'}
+  /* one way to count: what came in this month, minus what went out. That is what's left */
+  const L=spentMonth(),inn=sum(L.filter(t=>t.a>0),t=>t.a),out=-sum(L.filter(t=>t.a<0),t=>t.a),left=inn-out;
+  const d0=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),rest=events(d0).filter(e=>e.day>TODAY.getDate()),rIn=sum(rest.filter(e=>e.amt>0),e=>e.amt),rOut=-sum(rest.filter(e=>e.amt<0),e=>e.amt),end=left+rIn-rOut;
+  h+='<div class="card span hero2"><small>Left · '+mn+'</small><b class="num '+(left<0?'red':'')+'">'+(left<0?'−':'')+rd('hl',fmt(Math.abs(left)))+'</b>'+
+    '<div class="eq"><span class="in"><i>In</i><b class="num">+'+fmt(inn)+'</b></span><span class="out"><i>Out</i><b class="num">−'+fmt(out)+'</b></span></div>'+
+    (rest.length?'<div class="eom"><span>End of month, after what\'s still planned</span><b class="num '+(end<0?'red':'')+'">'+(end<0?'−':'')+fmt(Math.abs(end))+'</b></div>':'')+'</div>';
+  if(rest.length)h+='<div class="card"><div class="lbl">Still to come · '+mn+'<button class="link r" data-tab="cal">Calendar</button></div>'+rest.map(e=>evRow(Object.assign({mo:0},e))).join('')+'</div>';
+  else if(hasPlan()){const up=upcoming(3);if(up.length)h+='<div class="card"><div class="lbl">Next month<button class="link r" data-tab="cal">Calendar</button></div>'+up.map(evRow).join('')+'</div>'}
+  h+='<div class="card span spm"><div class="lbl">This month · '+L.length+' line'+(L.length===1?'':'s')+'</div>'+(L.length?L.map(t=>t.pl?plRow(t):txRow(t)).join(''):'<div class="empty">Nothing yet this month</div>')+'</div>';
   h+='</div>';$('home').innerHTML=h}
-function accMonth(k){const m=mkey(TODAY),v=sum(D.acc[k].tx.filter(t=>t.d&&t.d.startsWith(m)&&t.cat!=='move'),t=>t.a);return '<em class="'+(v>=0?'green':'red')+'">'+(v>=0?'+':'')+fmt(v)+' this month</em>'}
 function upcoming(n){const d=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),td=TODAY.getDate();let L=events(d).filter(e=>e.day>=td).map(e=>Object.assign({mo:0},e));if(L.length<n){const d2=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1);L=L.concat(events(d2).map(e=>Object.assign({mo:1},e)))}return L.slice(0,n)}
 function inDays(e){if(e.mo){const t=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,e.day);return Math.round((t-new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()))/864e5)}return e.day-TODAY.getDate()}
 function evRow(e){const n=inDays(e);return '<div class="row" data-act="item" data-kind="'+e.ref[0]+'" data-id="'+e.ref[1]+'">'+tile(e.ic,e.c,e.n)+'<div class="nm"><b>'+esc(e.n)+'</b><small>'+(n===0?'Today':n===1?'Tomorrow':'In '+n+' days')+'</small></div><div class="am num '+(e.in?'green':'')+'">'+(e.in?'+':'−')+fmt(Math.abs(e.amt))+'</div></div>'}
