@@ -500,6 +500,8 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .bsum .bs3 span:nth-child(1) small,.bsum .bs3 span:nth-child(1) b{color:var(--in)!important}
 .bsum .bs3 span:nth-child(2) small,.bsum .bs3 span:nth-child(2) b{color:var(--out)!important}
 .mio span:not(.green){color:var(--out)}
+.hero2{position:relative}.hrf{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
+.hrf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.hrf.spin svg{animation:hrs .6s ease}@keyframes hrs{to{transform:rotate(360deg)}}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -686,7 +688,7 @@ function rHome(){let h='<div class="wgrid">';const mn=MN[TODAY.getMonth()];
   /* one way to count: what came in this month, minus what went out. That is what's left */
   const L=spentMonth(),inn=sum(L.filter(t=>t.a>0),t=>t.a),out=-sum(L.filter(t=>t.a<0),t=>t.a),left=inn-out;
   const d0=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),rest=events(d0).filter(e=>e.day>TODAY.getDate()),rIn=sum(rest.filter(e=>e.amt>0),e=>e.amt),rOut=-sum(rest.filter(e=>e.amt<0),e=>e.amt),end=left+rIn-rOut;
-  h+='<div class="card span hero2 '+(left<0?'neg':'pos')+'"><small>Left · '+mn+'</small><b class="num '+(left<0?'red':'')+'">'+(left<0?'−':'')+rd('hl',fmt(Math.abs(left)))+'</b>'+
+  h+='<div class="card span hero2 '+(left<0?'neg':'pos')+'"><button class="hrf" data-act="recount" aria-label="Recount"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button><small>Left · '+mn+'</small><b class="num '+(left<0?'red':'')+'">'+(left<0?'−':'')+rd('hl',fmt(Math.abs(left)))+'</b>'+
     '<div class="eq"><span class="in"><i>In</i><b class="num">+'+fmt(inn)+'</b></span><span class="out"><i>Out</i><b class="num">−'+fmt(out)+'</b></span></div>'+
     (rest.length?'<div class="eom"><span>End of month, after what\'s still planned</span><b class="num '+(end<0?'red':'')+'">'+(end<0?'−':'')+fmt(Math.abs(end))+'</b></div>':'')+'</div>';
   {const AK=Object.keys(D.acc),bal=sum(Object.values(D.acc),x=>x.bal);h+='<button class="card span hbal" data-act="gotab" data-t="accounts"><span><small>Balance'+(AK.length>1?' · '+AK.length+' accounts':' · '+esc(D.acc[AK[0]].name))+'</small><b class="num '+(bal<0?'red':'')+'">'+fmt(bal)+'</b></span>'+(AK.length>1?'<span class="hbl">'+AK.map(k=>'<em>'+esc(D.acc[k].name)+' <b class="num">'+fmt0(D.acc[k].bal)+'</b></em>').join('')+'</span>':'')+SV('back')+'</button>'}
@@ -991,6 +993,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#shb .kp,#pv-lock,#pv
   if(a==='space'){swSpace(t.dataset.k||(RT.cur==='personal'?'bank':'personal'));return}
   if(a==='ob')obStart();
   else if(a==='mprev'||a==='mnext'){VM=new Date(VM.getFullYear(),VM.getMonth()+(a==='mnext'?1:-1),1);ST.selDay=null;render()}
+  else if(a==='recount'){try{RT=loadRoot();repairRoot(RT);RT.cur=RT.cur||'personal';D=RT.sp[RT.cur];save()}catch(e){}vib(12);render();{const r=document.querySelector('.hrf');if(r)r.classList.add('spin')}const L=spentMonth(),i0=sum(L.filter(x=>x.a>0),x=>x.a),o0=-sum(L.filter(x=>x.a<0),x=>x.a);toast(MN[TODAY.getMonth()]+' recounted · +'+fmt0(i0)+'  −'+fmt0(o0))}
   else if(a==='bm'){ST.bm=ST.bm==='planned'?'actual':'planned';vib(5);render()}
   else if(a==='accsw'){const AK=Object.keys(D.acc);ST.acc=AK[(AK.indexOf(ST.acc)+1)%AK.length];vib(5);render()}
   else if(a==='acc'){ST.acc=t.dataset.k;show('accounts')}
