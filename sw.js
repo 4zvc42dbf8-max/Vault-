@@ -1,5 +1,5 @@
 // Offline support for Vault. Bump CACHE when you change files to force a refresh.
-const CACHE = 'vault-v23';
+const CACHE = 'vault-v24';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
