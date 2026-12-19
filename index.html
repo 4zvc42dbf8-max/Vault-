@@ -596,6 +596,13 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .rcp-g small{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.rcp-g b{font-size:19px;font-weight:800;letter-spacing:-.02em}
 .rcp-g em{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}.rcp-g em.g{color:#30d158}.rcp-g em.r{color:#ff453a}.rcp-g .grn{color:#30d158}.rcp-g .red{color:#ff453a}.rcp-g .blu{color:#64d2ff}
 .rcp-f{margin-top:10px;font-size:12.5px;color:var(--muted)}
+
+.vpb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;padding:11px;border-radius:14px;border:1px dashed rgba(255,255,255,.16);background:rgba(255,255,255,.03);color:var(--muted);font-size:14px;font-weight:650}
+.vpb svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vps-sub{color:var(--muted);font-size:14px;margin:-4px 0 12px}.vps-l{display:flex;flex-direction:column;border-radius:16px;background:rgba(118,118,128,.12);overflow:hidden;margin-bottom:8px}
+.vps-r{display:flex;align-items:center;gap:12px;padding:11px 14px;border:0;border-top:1px solid var(--line);background:none;color:inherit;font:inherit;text-align:left}.vps-r:first-child{border-top:0}
+.vps-r .vps-m{flex:1;min-width:0;display:flex;flex-direction:column}.vps-r b{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vps-r small{font-size:12.5px;color:var(--muted)}.vps-r em{font-style:normal;font-weight:750}
+.vps-h{font-size:12.5px;color:var(--muted);text-align:center;margin:4px 0 14px}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -788,6 +795,25 @@ function rHome(){let h='';const B={};const mn=MN[TODAY.getMonth()];
   B.month='<div class="card span spm"><div class="lbl">This month · '+L.length+' line'+(L.length===1?'':'s')+'</div>'+(L.length?L.map(t=>t.pl?plRow(t):txRow(t)).join(''):'<div class="empty">Nothing yet this month</div>')+'</div>';
   h+=homeLay(B,{L,left,end,rest,mn});$('home').innerHTML=h}
 
+
+/* v25: payments sent from the iPhone Shortcut ("VP|date|amount|reason", one per line) */
+const VP_KW=[['groc',/carrefour|lidl|auchan|leclerc|monop|franprix|intermarch|super ?u|casino|aldi|courses|market|épicerie|epicerie/i],['rest',/resto|restaurant|mcdo|mcdonald|burger|kebab|sushi|pizza|uber ?eats|deliveroo|crous|cantine|kfc|subway/i],['cafe',/caf[eé]|starbucks|boulang|paul|snack|coffee|pain/i],['trans',/sncf|tcl|metro|métro|bus|train|uber|bolt|taxi|navigo|blablacar|ouigo|tram/i],['fuel',/essence|total|shell|esso|carburant|fuel/i],['health',/pharma|doctor|médecin|medecin|dentist|optic/i],['clo',/zara|h&m|uniqlo|nike|adidas|vêtement|vetement|shoes|chaussure/i],['out',/bar|cinema|cinéma|concert|club|bowling|soirée|soiree/i],['shop',/amazon|fnac|darty|apple|decathlon|ikea|action/i]];
+function vpCat(r){const k=String(r||'').toLowerCase().trim();for(const A of Object.values(D.acc))for(let i=A.tx.length-1;i>=0;i--){const t=A.tx[i];if(t.a<0&&t.cat&&String(t.r||'').toLowerCase().trim()===k)return t.cat}
+  const ok=id=>{try{return gOf(id).id===id}catch(_){return false}};for(const[id,re]of VP_KW)if(re.test(k)&&ok(id))return id;return ok('groc')?'groc':(gOf('other').id||'other')}
+function vpParse(txt){const out=[];String(txt||'').split(/\r?\n/).forEach(l=>{l=l.trim();if(!l)return;let m=l.match(/^VP\s*\|\s*([^|]*)\|\s*([-\d.,\s€]+)\|\s*(.*)$/i);let d='',a='',r='';
+    if(m){d=m[1].trim();a=m[2];r=m[3].trim()}else{m=l.match(/^([-\d]+(?:[.,]\d{1,2})?)\s*€?\s+(.+)$/);if(!m)return;a=m[1];r=m[2].trim()}
+    a=Math.abs(parseFloat(String(a).replace(/[€\s]/g,'').replace(',','.')));if(!a||!isFinite(a))return;
+    const dm=d.match(/(\d{4})-(\d{2})-(\d{2})/)||d.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);let ds=iso(new Date());if(dm)ds=dm[1].length===4?dm[1]+'-'+dm[2]+'-'+dm[3]:dm[3]+'-'+String(dm[2]).padStart(2,'0')+'-'+String(dm[1]).padStart(2,'0');
+    out.push({a,r:r||'Payment',d:ds,cat:vpCat(r)})});return out}
+async function vpPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(_){}const L=vpParse(t);
+  if(!L.length){toast('Nothing to paste · run the Shortcut first');return}
+  if(L.length===1){closeSheet();setTimeout(()=>quick({t:'minus',a:String(L[0].a),r:L[0].r,cat:L[0].cat,d:L[0].d}),260);return}
+  closeSheet();setTimeout(()=>vpSheet(L),260)}
+const vpDl=d=>{const t=iso(new Date());if(d===t)return 'Today';const y=new Date();y.setDate(y.getDate()-1);if(d===iso(y))return 'Yesterday';const x=new Date(d+'T12:00');return x.getDate()+' '+MN[x.getMonth()].slice(0,3)};
+function vpSheet(L){const tot=sum(L,x=>x.a);
+  sheet('<div class="vps"><h2 class="sht">'+L.length+' payments</h2><div class="vps-sub">From your Shortcut · '+fmt(tot)+'</div><div class="vps-l">'+L.map((x,i)=>{const g=gOf(x.cat);return '<button class="vps-r" data-i="'+i+'">'+tile(g.ic||'dots',g.c)+'<span class="vps-m"><b>'+esc(x.r)+'</b><small>'+esc(g.n)+' · '+vpDl(x.d)+'</small></span><em class="num red">−'+fmt(x.a)+'</em></button>'}).join('')+'</div><div class="vps-h">Tap one to change its group</div><button class="btn" id="vps-go" style="background:#ff453a;color:#fff;width:100%">Add '+L.length+' payments</button></div>');
+  document.querySelectorAll('.vps-r').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.i],G=D.plan&&D.plan.groups&&D.plan.groups.length?D.plan.groups.map(g=>g.id):GROUPS.map(g=>g[0]);x.cat=G[(G.indexOf(x.cat)+1)%G.length];vpSheet(L)});
+  $('vps-go').onclick=()=>{const A=D.acc[mainK()];L.forEach(x=>{A.bal-=x.a;A.tx.push({id:uid(),a:-x.a,r:x.r,d:x.d,cat:x.cat,rec:false})});A.tx.sort((x,y)=>(x.d||'')<(y.d||'')?-1:(x.d||'')>(y.d||'')?1:0);save();closeSheet();render();vib(12);toast(L.length+' payments added')}}
 /* v24: weekly backup nudge + monthly recap */
 function bkCard(){const lb=+localStorage.getItem('lastBackup')||0,sn=+localStorage.getItem('bkSnooze')||0;if(Date.now()-Math.max(lb,sn)<7*864e5)return '';const d=lb?Math.floor((Date.now()-lb)/864e5):null;
   return '<div class="card bkn">'+tile('up','#64d2ff')+'<span class="bkn-m"><b>Back up Vault</b><small>'+(d==null?'No backup yet':'Last one '+d+' days ago')+' · save it to Files</small></span><button class="bkn-s" data-act="bkSave">Save</button><button class="bkn-x" data-act="bkLater" aria-label="Later">×</button></div>'}
@@ -1048,8 +1074,8 @@ function undoToast(msg,snap){let t=$('undo');if(!t){t=document.createElement('di
 /* quick add: spending or gain */
 function quick(pre){const q=Object.assign({t:'minus',acc:TAB==='accounts'&&D.acc[ST.acc]?ST.acc:mainK(),cat:'groc',rec:false,r:'',a:''},pre||{});const ed=q.edit;
   const step1=()=>amount({title:ed?'Edit':q.t==='minus'?'Spending':'Gain',sign:q.t==='minus'?'neg':'pos',val:q.a,next:'Next',btnc:q.t==='minus'?'#ff453a':'#30d158',
-    extra:'<div class="seg2"><button class="cyc" id="q-t">'+(q.t==='minus'?'Spending':'Gain')+'<i><span class="'+(q.t==='minus'?'on':'')+'"></span><span class="'+(q.t==='plus'?'on':'')+'"></span></i></button><button class="cyc" id="q-a">'+(Object.keys(D.acc).length>1?D.acc[q.acc].name:SPN[RT.cur])+'<i><span class="'+(RT.cur==='personal'?'on':'')+'"></span><span class="'+(RT.cur==='bank'?'on':'')+'"></span></i></button></div>',
-    mount:b=>{b.querySelector('#q-t').onclick=()=>{q.a=cur();q.t=q.t==='minus'?'plus':'minus';step1()};b.querySelector('#q-a').onclick=()=>{q.a=cur();{if(ed){const AK=Object.keys(D.acc);q.acc=AK[(AK.indexOf(q.acc)+1)%AK.length]}else{swSpace(RT.cur==='personal'?'bank':'personal',1);q.acc=mainK()}};step1()}},
+    extra:'<div class="seg2"><button class="cyc" id="q-t">'+(q.t==='minus'?'Spending':'Gain')+'<i><span class="'+(q.t==='minus'?'on':'')+'"></span><span class="'+(q.t==='plus'?'on':'')+'"></span></i></button><button class="cyc" id="q-a">'+(Object.keys(D.acc).length>1?D.acc[q.acc].name:SPN[RT.cur])+'<i><span class="'+(RT.cur==='personal'?'on':'')+'"></span><span class="'+(RT.cur==='bank'?'on':'')+'"></span></i></button></div>'+(ed?'':'<button class="vpb" id="q-vp">'+SV('receipt')+'Paste from Shortcut</button>'),
+    mount:b=>{const vp=b.querySelector('#q-vp');if(vp)vp.onclick=()=>vpPaste();b.querySelector('#q-t').onclick=()=>{q.a=cur();q.t=q.t==='minus'?'plus':'minus';step1()};b.querySelector('#q-a').onclick=()=>{q.a=cur();{if(ed){const AK=Object.keys(D.acc);q.acc=AK[(AK.indexOf(q.acc)+1)%AK.length]}else{swSpace(RT.cur==='personal'?'bank':'personal',1);q.acc=mainK()}};step1()}},
     onDone:a=>{q.a=a;step2()}});
   const cur=()=>AMS?AMS().replace(',','.'):'';
   if(!q.d)q.d=ed&&ed.d||iso(new Date());let open='',CM=null;
