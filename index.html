@@ -610,6 +610,19 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .cvc-h{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}.cvc-h small{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5ac8fa}.cvc-h b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;color:#5ac8fa}.cvc-h span{font-size:12.5px;color:var(--muted)}
 .cvc-r{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);font-size:15px}.cvc-r span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvc-r em{font-style:normal;font-weight:700}
 .cvc-m{font-size:12.5px;color:var(--muted);padding-top:4px}.cvc-tip{font-size:12px;color:var(--muted);margin-top:8px}
+
+.he{margin-top:4px}.he-top{display:flex;align-items:center;justify-content:space-between;margin:0 4px 14px}.he-top small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.he-top b{font-size:20px;font-weight:750;letter-spacing:-.01em}
+.he-done{border:0;border-radius:99px;background:#fff;color:#000;font-weight:750;font-size:15px;padding:9px 18px}
+.he-list{display:flex;flex-direction:column;gap:8px}
+.he-r{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 12px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:inherit;font:inherit;text-align:left;touch-action:none;user-select:none;-webkit-user-select:none;transition:transform .18s ease,box-shadow .18s ease,background .18s}
+.he-r.lift{transition:none;z-index:5;position:relative;background:rgba(60,60,67,.92);box-shadow:0 16px 40px rgba(0,0,0,.55);border-color:rgba(255,255,255,.18)}
+.he-m{flex:none;width:26px;height:26px;border-radius:50%;border:0;background:#ff453a;display:grid;place-items:center;padding:0}.he-m svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+.he-n{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.he-n b{font-size:16px;font-weight:650}.he-n small{font-size:12.5px;color:var(--muted)}
+.he-s{flex:none;border:0;border-radius:10px;background:rgba(118,118,128,.28);color:#fff;font-size:13px;font-weight:700;padding:7px 11px}
+.he-g{flex:none;display:flex;flex-direction:column;gap:4px;padding:6px 4px;cursor:grab}.he-g u{display:block;width:18px;height:2px;border-radius:1px;background:rgba(235,235,245,.45)}
+.he-sec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 6px 10px}
+.he-add{touch-action:auto}.he-p{flex:none;width:30px;height:30px;border-radius:50%;background:#30d158;display:grid;place-items:center}.he-p svg{width:16px;height:16px;fill:none;stroke:#00230a;stroke-width:2.8;stroke-linecap:round}
+.he-e{padding:14px;color:var(--muted);text-align:center;font-size:14px}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -846,20 +859,24 @@ function homeLay(B,X){const c=hcfg(),dl=dim(TODAY)-TODAY.getDate()+1;
   try{B.glob=globCard()}catch(e){B.glob=''}
   B.cover=coverCard();
   B.note='<div class="card hx hnote"><small>Note</small><textarea id="hnote" placeholder="Write anything" rows="3">'+esc(c.note||'')+'</textarea></div>';
-  let h=(HED?'':recapCard()+bkCard())+'<div class="hgrid'+(HED?' ed':'')+'">'+c.order.map(k=>{let x=B[k];if(!x){if(!HED)return '';x='<div class="card hx hempty"><small>'+HB[k][0]+'</small><i>Nothing to show now</i></div>'}const sm=HB[k][1]&&c.sz[k]==='s';
-    return '<div class="hb'+(sm?' sm':'')+'" data-hb="'+k+'">'+x+(HED?'<div class="hbx"><button class="hbm" data-act="hboff" data-k="'+k+'" aria-label="Hide">'+SV('minus')+'</button>'+(HB[k][1]?'<button class="hbs" data-act="hbsz" data-k="'+k+'">'+(sm?'Wide':'Small')+'</button>':'')+'<span class="hbh" data-k="'+k+'"><i></i><i></i><i></i></span></div>':'')+'</div>'}).join('')+'</div>';
-  if(HED)h+='<div class="card htray"><div class="lbl">Add to home</div>'+(c.off.length?c.off.map(k=>'<button class="hadd" data-act="hbon" data-k="'+k+'">'+tile(HBI[k]||'dots','#0a84ff')+'<b>'+HB[k][0]+'</b><span>'+SV('plus')+'</span></button>').join(''):'<div class="empty">Everything is on your home</div>')+'</div><button class="hdone" data-act="hedit">Done</button><div style="height:120px"></div>';
-  else h+='<button class="hedb" data-act="hedit">'+SV('edit')+'Edit home</button>';
+  if(HED){let h='<div class="he"><div class="he-top"><div><small>Edit home</small><b>Hold a block and drag it</b></div><button class="he-done" data-act="hedit">Done</button></div><div class="he-list" id="he-list">'+
+      c.order.map(k=>{const sm=HB[k][1]&&c.sz[k]==='s';return '<div class="he-r" data-hb="'+k+'"><button class="he-m" data-act="hboff" data-k="'+k+'" aria-label="Hide">'+SV('minus')+'</button>'+tile(HBI[k]||'dots','#0a84ff')+'<span class="he-n"><b>'+HB[k][0]+'</b><small>'+(B[k]?'':'Empty right now · ')+(HB[k][1]?(sm?'Half width':'Full width'):'Full width')+'</small></span>'+(HB[k][1]?'<button class="he-s" data-act="hbsz" data-k="'+k+'">'+(sm?'Wide':'Half')+'</button>':'')+'<i class="he-g"><u></u><u></u><u></u></i></div>'}).join('')+'</div>';
+    h+='<div class="he-sec">More blocks</div><div class="he-list">'+(c.off.length?c.off.map(k=>'<button class="he-r he-add" data-act="hbon" data-k="'+k+'">'+tile(HBI[k]||'dots','#30d158')+'<span class="he-n"><b>'+HB[k][0]+'</b></span><span class="he-p">'+SV('plus')+'</span></button>').join(''):'<div class="he-e">Everything is on your home</div>')+'</div></div>';return h}
+  let h=recapCard()+bkCard()+'<div class="hgrid">'+c.order.map(k=>{const x=B[k];if(!x)return '';const sm=HB[k][1]&&c.sz[k]==='s';return '<div class="hb'+(sm?' sm':'')+'" data-hb="'+k+'">'+x+'</div>'}).join('')+'</div>';
+  h+='<button class="hedb" data-act="hedit">'+SV('edit')+'Edit home</button>';
   return h}
 document.addEventListener('input',e=>{if(e.target.id==='hnote'){hcfg().note=e.target.value;clearTimeout(window.__hn);window.__hn=setTimeout(save,400)}});
-/* long press to edit, drag the grip to move */
-document.addEventListener('click',e=>{if(window.__lpx&&Date.now()-window.__lpx<350){e.stopPropagation();e.preventDefault();window.__lpx=0}},true);
-(function(){let lp=null,sx=0,sy=0;document.addEventListener('pointerdown',e=>{if(HED||TAB!=='home')return;const b=e.target.closest('.hb');if(!b||e.target.closest('input,textarea,form'))return;sx=e.clientX;sy=e.clientY;lp=setTimeout(()=>{HED=true;window.__lpf=1;vib(12);rHome()},550)});
-  ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{clearTimeout(lp);if(window.__lpf){window.__lpf=0;window.__lpx=Date.now()}}));document.addEventListener('pointermove',e=>{if(lp&&Math.hypot(e.clientX-sx,e.clientY-sy)>8)clearTimeout(lp)});
-  let dg=null;document.addEventListener('pointerdown',e=>{const h=e.target.closest('.hbh');if(!h||!HED)return;e.preventDefault();const b=h.closest('.hb');dg={b};b.classList.add('drag');h.setPointerCapture&&h.setPointerCapture(e.pointerId);vib(8)});
-  document.addEventListener('pointermove',e=>{if(!dg)return;e.preventDefault();const g=dg.b.parentNode,o=[...g.children].filter(x=>x!==dg.b);let t=null;for(const x of o){const r=x.getBoundingClientRect();if(e.clientY<r.top+r.height/2&&(e.clientY<r.bottom)&&(x.classList.contains('sm')?e.clientX<r.right:true)){t=x;break}}
-    if(t!==dg.b.nextSibling){g.insertBefore(dg.b,t);vib(4)}const sc=document.scrollingElement;if(e.clientY<80)sc.scrollTop-=12;else if(e.clientY>innerHeight-90)sc.scrollTop+=12},{passive:false});
-  const end=()=>{if(!dg)return;dg.b.classList.remove('drag');const c=hcfg();c.order=[...document.querySelectorAll('.hgrid>.hb')].map(x=>x.dataset.hb);dg=null;save()};document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
+/* edit home: hold a row and drag it (smooth, rows slide out of the way) */
+(function(){let dg=null;
+  const rows=()=>[...document.querySelectorAll('#he-list>.he-r')];
+  document.addEventListener('pointerdown',e=>{if(!HED)return;const r=e.target.closest('#he-list>.he-r');if(!r||e.target.closest('button'))return;const L=rows(),rc=L.map(x=>x.getBoundingClientRect());
+    dg={r,L,rc,i:L.indexOf(r),to:L.indexOf(r),y0:e.clientY,h:rc[1]?rc[1].top-rc[0].top:rc[0].height+10,on:false,t:setTimeout(()=>{if(dg){dg.on=true;r.classList.add('lift');vib(10)}},160)};try{r.setPointerCapture(e.pointerId)}catch(_){}});
+  document.addEventListener('pointermove',e=>{if(!dg)return;const dy=e.clientY-dg.y0;if(!dg.on){if(Math.abs(dy)>8){clearTimeout(dg.t);dg.on=true;dg.r.classList.add('lift');vib(10)}else return}e.preventDefault();
+    dg.r.style.transform='translateY('+dy+'px) scale(1.02)';const n=dg.L.length;let to=Math.max(0,Math.min(n-1,dg.i+Math.round(dy/dg.h)));
+    if(to!==dg.to){dg.to=to;vib(4);dg.L.forEach((x,k)=>{if(x===dg.r)return;let sh=0;if(dg.i<to&&k>dg.i&&k<=to)sh=-dg.h;if(dg.i>to&&k<dg.i&&k>=to)sh=dg.h;x.style.transform=sh?'translateY('+sh+'px)':''})}},{passive:false});
+  const end=()=>{if(!dg)return;clearTimeout(dg.t);const d=dg;dg=null;if(!d.on)return;d.r.classList.remove('lift');const c=hcfg(),O=d.L.map(x=>x.dataset.hb),k=O.splice(d.i,1)[0];O.splice(d.to,0,k);c.order=O.concat(c.order.filter(x=>!O.includes(x)));save();
+    d.r.style.transition='transform .18s ease';d.r.style.transform='translateY('+((d.to-d.i)*d.h)+'px)';setTimeout(rHome,180)};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end)})();
 function upcoming(n){const d=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),td=TODAY.getDate();let L=events(d).filter(e=>e.day>=td).map(e=>Object.assign({mo:0},e));if(L.length<n){const d2=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1);L=L.concat(events(d2).map(e=>Object.assign({mo:1},e)))}return L.slice(0,n)}
 function inDays(e){if(e.mo){const t=new Date(TODAY.getFullYear(),TODAY.getMonth()+1,e.day);return Math.round((t-new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate()))/864e5)}return e.day-TODAY.getDate()}
 function evRow(e){const n=inDays(e);return '<div class="row" data-act="item" data-kind="'+e.ref[0]+'" data-id="'+e.ref[1]+'">'+tile(e.ic,e.c,e.n)+'<div class="nm"><b>'+esc(e.n)+'</b><small>'+(n===0?'Today':n===1?'Tomorrow':'In '+n+' days')+'</small></div><div class="am num '+(e.in?'green':'')+'">'+(e.in?'+':'−')+fmt(Math.abs(e.amt))+'</div></div>'}
@@ -1170,7 +1187,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#shb .kp,#pv-lock,#pv
   else if(a==='lck'){const x=(RT.list||[]).find(z=>z.id===t.dataset.id);if(x){x.d=!x.d;save();vib(10);render()}}
   else if(a==='lclr'){RT.list=(RT.list||[]).filter(z=>!z.d);save();render()}
   else if(a==='llog'){const x=(RT.list||[]).find(z=>z.id===t.dataset.id);if(x){x.logged=1;save();quick({t:'minus',r:x.t,a:String(x.p)})}}
-  else if(a==='bkSave'){const x=$('pv-export');if(x)x.click();setTimeout(rHome,1500)}else if(a==='bkLater'){localStorage.setItem('bkSnooze',String(Date.now()-4*864e5));rHome()}else if(a==='rcpX'){RT.recapSeen=RT.recapSeen||{};RT.recapSeen[RT.cur+t.dataset.k]=1;save();rHome()}else if(a==='hedit'){HED=!HED;vib(8);rHome()}else if(a==='hboff'){const c=hcfg(),k=t.dataset.k;c.order=c.order.filter(x=>x!==k);c.off.unshift(k);save();rHome()}else if(a==='hbon'){const c=hcfg(),k=t.dataset.k;c.off=c.off.filter(x=>x!==k);c.order.push(k);save();vib(8);rHome()}else if(a==='hbsz'){const c=hcfg(),k=t.dataset.k;c.sz[k]=c.sz[k]==='s'?'l':'s';save();rHome()}
+  else if(a==='bkSave'){const x=$('pv-export');if(x)x.click();setTimeout(rHome,1500)}else if(a==='bkLater'){localStorage.setItem('bkSnooze',String(Date.now()-4*864e5));rHome()}else if(a==='rcpX'){RT.recapSeen=RT.recapSeen||{};RT.recapSeen[RT.cur+t.dataset.k]=1;save();rHome()}else if(a==='hedit'){HED=!HED;vib(8);rHome();scrollTo({top:0,behavior:'smooth'})}else if(a==='hboff'){const c=hcfg(),k=t.dataset.k;c.order=c.order.filter(x=>x!==k);c.off.unshift(k);save();rHome()}else if(a==='hbon'){const c=hcfg(),k=t.dataset.k;c.off=c.off.filter(x=>x!==k);c.order.push(k);save();vib(8);rHome()}else if(a==='hbsz'){const c=hcfg(),k=t.dataset.k;c.sz[k]=c.sz[k]==='s'?'l':'s';save();rHome()}
   else if(a==='lit'){const x=(RT.list||[]).find(z=>z.id===t.dataset.id);if(!x)return;const b=sheet('<div class="sht">Item</div><div class="ltf"><input id="li-t" value="'+esc(x.t)+'" placeholder="Name"><input id="li-p" inputmode="decimal" value="'+(x.p||'')+'" placeholder="Price (€)"></div><button class="lneed'+(x.n?' on':'')+'" id="li-n">'+(x.n?'A need':'A want')+'<small>tap to switch</small></button><button class="btn pri" id="li-s">Save</button>'+(x.p>0?'<button class="btn" id="li-l">Bought: log −'+fmt0(x.p)+'</button>':'')+'<button class="btn red" id="li-d">Delete</button>');
     let nd=!!x.n;$('li-n').onclick=()=>{nd=!nd;$('li-n').classList.toggle('on',nd);$('li-n').firstChild.textContent=nd?'A need':'A want'};
     $('li-s').onclick=()=>{x.t=$('li-t').value.trim()||x.t;x.p=Math.max(0,parseFloat(String($('li-p').value).replace(',','.'))||0);x.n=nd;save();closeSheet();render()};
