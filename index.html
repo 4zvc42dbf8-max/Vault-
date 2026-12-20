@@ -623,7 +623,19 @@ body.dragging{user-select:none;-webkit-user-select:none}
 .he-sec{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 6px 10px}
 .he-add{touch-action:auto}.he-p{flex:none;width:30px;height:30px;border-radius:50%;background:#30d158;display:grid;place-items:center}.he-p svg{width:16px;height:16px;fill:none;stroke:#00230a;stroke-width:2.8;stroke-linecap:round}
 .he-e{padding:14px;color:var(--muted);text-align:center;font-size:14px}
-</style>
+@keyframes vUp{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes vPop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes vGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:no-preference){
+html:not(.v-done) .hgrid>.hb{animation:vUp .6s cubic-bezier(.2,.8,.2,1) both}
+html:not(.v-done) .hgrid>.hb:nth-child(2){animation-delay:.06s}html:not(.v-done) .hgrid>.hb:nth-child(3){animation-delay:.12s}html:not(.v-done) .hgrid>.hb:nth-child(4){animation-delay:.18s}html:not(.v-done) .hgrid>.hb:nth-child(5){animation-delay:.24s}html:not(.v-done) .hgrid>.hb:nth-child(6){animation-delay:.3s}html:not(.v-done) .hgrid>.hb:nth-child(n+7){animation-delay:.36s}
+html:not(.v-done) .tx{animation:vUp .5s cubic-bezier(.2,.8,.2,1) both}
+html:not(.v-done) .tx:nth-child(2){animation-delay:.04s}html:not(.v-done) .tx:nth-child(3){animation-delay:.08s}html:not(.v-done) .tx:nth-child(4){animation-delay:.12s}html:not(.v-done) .tx:nth-child(5){animation-delay:.16s}html:not(.v-done) .tx:nth-child(n+6){animation-delay:.2s}
+#shb.v-in>*{animation:vUp .45s cubic-bezier(.2,.8,.2,1) both}#shb.v-in>*:nth-child(3){animation-delay:.04s}#shb.v-in>*:nth-child(4){animation-delay:.08s}#shb.v-in>*:nth-child(5){animation-delay:.12s}#shb.v-in>*:nth-child(n+6){animation-delay:.16s}
+.hb,.tx,.he-r,button{transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+.hb:active,.tx:active,button:active{transform:scale(.97)}
+.he-r.lift{transition:none}
+}</style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
 <body>
@@ -1408,5 +1420,7 @@ show('home');
 /* v22: the + sits in the middle of the bar */
 (function(){const put=()=>{const n=document.getElementById('nav');if(!n||n.querySelector('.nb-add'))return;const bs=n.querySelectorAll('.nb');if(bs.length<2)return;const b=document.createElement('button');b.className='nb-add';b.setAttribute('aria-label','Add');b.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';b.onclick=e=>{e.stopPropagation();const f=document.getElementById('fab');f&&f.click()};bs[Math.floor(bs.length/2)].before(b)};setInterval(put,800);setTimeout(put,100)})();
 </script>
-</body>
+<script>(function(){const H=document.documentElement;let t0=setTimeout(()=>H.classList.add('v-done'),1500);const rp=()=>{H.classList.remove('v-done');clearTimeout(t0);t0=setTimeout(()=>H.classList.add('v-done'),1200)};
+try{const _s=show;window.show=show=function(t){const was=typeof TAB!=='undefined'?TAB:'';const r=_s.apply(this,arguments);if(t!==was)rp();return r}}catch(_){}
+try{const _h=sheet;window.sheet=sheet=function(){const s=document.getElementById('sh'),was=s&&s.classList.contains('on')&&!s.classList.contains('out');const r=_h.apply(this,arguments);const b=document.getElementById('shb');if(b&&!was){b.classList.add('v-in');setTimeout(()=>b.classList.remove('v-in'),650)}return r}}catch(_){}})()</script></body>
 </html>
