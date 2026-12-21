@@ -730,9 +730,10 @@ function repairRoot(R){let n=0;const num=v=>{if(typeof v==='number')return isFin
   return n}
 let RT=loadRoot();{const n=repairRoot(RT);if(n){try{localStorage.setItem('vault3',JSON.stringify(RT))}catch(e){}window.__repaired=n}}let D=RT.sp[RT.cur];
 /* goals are shared by both spaces: money can come from Personal or Bank */
+function savedGoal(R){if(!Array.isArray(R.goals))return;if(!R.goals.some(g=>g.sv)){R.goals.unshift({id:'saved',sv:1,n:'Saved',target:0,saved:0,by:{personal:0,bank:0},c:'#30d158',img:null})}const i=R.goals.findIndex(g=>g.sv);if(i>0)R.goals.unshift(R.goals.splice(i,1)[0])}
 function shareGoals(R){if(!Array.isArray(R.goals)){R.goals=[];['personal','bank'].forEach(k=>{const sp=R.sp[k];(Object.getOwnPropertyDescriptor(sp,'goals')&&Array.isArray(sp.goals)?sp.goals:[]).forEach(g=>{g.by=g.by||{personal:0,bank:0};if(!g.by.personal&&!g.by.bank)g.by[k]=+g.saved||0;R.goals.push(g)})})}
   R.goals.forEach(g=>{g.by=g.by||{personal:+g.saved||0,bank:0};g.saved=Math.round(((+g.by.personal||0)+(+g.by.bank||0))*100)/100});
-  ['personal','bank'].forEach(k=>{const sp=R.sp[k];delete sp.goals;Object.defineProperty(sp,'goals',{get:()=>R.goals,set:v=>{R.goals=v},enumerable:false,configurable:true})})}
+  ['personal','bank'].forEach(k=>{const sp=R.sp[k];delete sp.goals;Object.defineProperty(sp,'goals',{get:()=>R.goals,set:v=>{R.goals=v},enumerable:false,configurable:true})});savedGoal(R)}
 shareGoals(RT);
 function blankSp(k,acc){return {v:2,acc:{[k]:acc||{name:SPN[k],bal:0,budget:k==='bank'?2000:800,tx:[]}},plan:{income:[],fixed:[],subs:[],groups:GROUPS.map(g=>({id:g[0],n:g[1],ic:g[2],c:g[3],b:0}))},goals:[],ob:0,lastRec:{[k]:mkey(new Date())}}}
 function loadRoot(){try{const x=JSON.parse(localStorage.getItem('vault3')||'null');if(x&&x.v===3&&x.sp&&x.sp.personal&&x.sp.bank){['personal','bank'].forEach(k=>{x.sp[k].plan.groups=x.sp[k].plan.groups||[]});return x}}catch(e){}
@@ -816,10 +817,10 @@ function globCard(){const m=mkey(TODAY),tb=k=>sum(Object.values(RT.sp[k].acc),a=
 function rHome(){let h='';const B={};const mn=MN[TODAY.getMonth()];
   if(!hasPlan()&&!Object.values(D.acc).some(a=>a.tx.length)){h+='<div class="card span" style="text-align:center;padding:26px 18px"><div style="font-size:22px;font-weight:750;letter-spacing:-.01em">Build your month</div><div class="sub" style="margin:6px 0 4px">Income, charges, then a budget per group. Two minutes.</div><button class="btn pri" data-act="ob">Start</button></div>'}
   /* one way to count: what came in this month, minus what went out. That is what's left */
-  const L=spentMonth(),inn=sum(L.filter(t=>t.a>0),t=>t.a),out=-sum(L.filter(t=>t.a<0),t=>t.a),mk0=mkey(TODAY),svm=-sum(Object.values(D.acc).flatMap(a=>a.tx).filter(t=>t.cat==='goal'&&t.d&&t.d.startsWith(mk0)),t=>t.a),left=inn-out-svm;
+  const L=spentMonth(),inn=sum(L.filter(t=>t.a>0),t=>t.a),out0=-sum(L.filter(t=>t.a<0),t=>t.a),mk0=mkey(TODAY),svm=-sum(Object.values(D.acc).flatMap(a=>a.tx).filter(t=>t.cat==='goal'&&t.d&&t.d.startsWith(mk0)),t=>t.a),out=out0+svm,left=inn-out;
   const d0=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),rest=events(d0).filter(e=>e.day>TODAY.getDate()),rIn=sum(rest.filter(e=>e.amt>0),e=>e.amt),rOut=-sum(rest.filter(e=>e.amt<0),e=>e.amt),end=left+rIn-rOut;
   B.hero='<div class="card span hero2 '+(left<0?'neg':'pos')+'"><button class="hrf" data-act="recount" aria-label="Recount"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button><small>Left · '+mn+'</small><b class="num '+(left<0?'red':'')+'">'+(left<0?'−':'')+rd('hl',fmt(Math.abs(left)))+'</b>'+
-    '<div class="eq"><span class="in"><i>In</i><b class="num">+'+fmt(inn)+'</b></span><span class="out"><i>Out</i><b class="num">−'+fmt(out)+'</b></span>'+(svm?'<span class="svd"><i>Saved</i><b class="num">'+(svm>0?'−':'+')+fmt(Math.abs(svm))+'</b></span>':'')+'</div>'+
+    '<div class="eq"><span class="in"><i>In</i><b class="num">+'+fmt(inn)+'</b></span><span class="out"><i>Out</i><b class="num">−'+fmt(out)+'</b></span>'+'</div>'+
     (rest.length?'<div class="eom"><span>End of month, after what\'s still planned</span><b class="num '+(end<0?'red':'')+'">'+(end<0?'−':'')+fmt(Math.abs(end))+'</b></div>':'')+'</div>';
   {const AK=Object.keys(D.acc),bal=sum(Object.values(D.acc),x=>x.bal);B.bal='<button class="card span hbal" data-act="gotab" data-t="accounts"><span><small>Balance'+(AK.length>1?' · '+AK.length+' accounts':' · '+esc(D.acc[AK[0]].name))+'</small><b class="num '+(bal<0?'red':'')+'">'+fmt(bal)+'</b></span>'+(AK.length>1?'<span class="hbl">'+AK.map(k=>'<em>'+esc(D.acc[k].name)+' <b class="num">'+fmt0(D.acc[k].bal)+'</b></em>').join('')+'</span>':'')+SV('back')+'</button>'}
   /* the list: what you need or want to buy */
@@ -981,7 +982,7 @@ function rAcc(){if(!D.acc[ST.acc])ST.acc=mainK();const k=ST.acc,A=D.acc[k],m=mke
     '<div class="abal num">'+rd('ab',fmt(A.bal))+'</div><div class="amo '+(mv>=0?'green':'red')+'">'+(mv>=0?'+':'−')+fmt(Math.abs(mv))+' this month</div>'+
     '<button class="abud" data-act="accbud"><span><small>Spent vs budget</small><b class="num">'+fmt0(spent)+' <i>of '+fmt0(A.budget)+'</i></b></span><div class="bar'+(f>1?' over':'')+'" style="--c:'+c+'"><i style="width:'+Math.min(100,f*100)+'%"></i></div></button>'+
     '<button class="btn wht" data-act="xfer" data-k="'+k+'">'+SV('swap')+' Move money</button></div>';
-  h+=savCard();h+=actHtml(k);$('accounts').innerHTML=h}
+  h+=actHtml(k);$('accounts').innerHTML=h}
 /* add / edit an account */
 function accEdit(k){const isNew=!k,A=k?D.acc[k]:{name:'',bal:0,budget:0,tx:[],ic:'wallet',c:RT.cur==='bank'?'#0a84ff':'#30d158'};let ic=A.ic||'wallet',c=A.c||(RT.cur==='bank'?'#0a84ff':'#30d158');
   const draw=()=>{const b=sheet('<div class="icp-h"><button class="tbtn" id="ae-ic">'+tile(ic,c)+'<i>'+SV('edit')+'</i></button><div style="flex:1"><h2>'+(isNew?'New account':'Edit account')+'</h2><div class="sub">in '+SPN[RT.cur]+'</div></div></div><input type="text" id="ae-n" placeholder="Livret A, savings, cash…" value="'+esc(A.name)+'">'+
@@ -1161,7 +1162,7 @@ function goalSheet(id){const g=RT.goals.find(x=>x.id===id);if(!g)return;const f=
   const b=sheet('<div class="gsh" style="--c:'+(g.c||'#0a84ff')+'">'+(g.img?'<img alt="" src="'+g.img+'">':'<i class="gsh-c"></i>')+'<div class="gsh-t"><h2>'+esc(g.n)+'</h2><div class="sub num">'+(g.target>0?fmt0(Math.max(0,g.target-g.saved))+' to go':'No target')+'</div></div>'+(g.target>0?'<b class="num">'+Math.round(f*100)+'%</b>':'')+'</div>'+
    '<div class="gsh-a"><b class="num">'+fmt(g.saved)+'</b>'+(g.target>0?'<small class="num">of '+fmt0(g.target)+'</small>':'<small>saved</small>')+'</div>'+gBar(g)+gSplit(g)+
    '<div class="two" style="margin-top:16px"><button class="btn wht" data-g="in">'+SV('plus')+' Add money</button><button class="btn" data-g="out">'+SV('minus')+' Take out</button></div>'+
-   '<div class="gsh-x"><button data-g="edit">'+SV('edit')+' Edit</button><button data-g="del" class="red">'+SV('trash')+' Delete</button></div>');
+   '<div class="gsh-x"><button data-g="edit">'+SV('edit')+' Edit</button>'+(g.sv?'':'<button data-g="del" class="red">'+SV('trash')+' Delete</button>')+'</div>');
   b.onclick=e=>{const x=e.target.closest('[data-g]');if(!x)return;const k=x.dataset.g;
     if(k==='in'||k==='out'){let from=RT.cur;const lab=()=>(k==='in'?'From ':'Back to ')+SPN[from];
       const go=()=>amount({title:g.n,sub:k==='in'?'Add money':'Take out',c:g.c||'#0a84ff',ic:'goal',btnc:k==='in'?'#30d158':'#0a84ff',
@@ -1175,7 +1176,7 @@ function goalEdit(g){const isNew=!g;g=g||{id:uid(),n:'',target:0,saved:0,by:{per
   const b=sheet('<h2>'+(isNew?'New goal':'Edit goal')+'</h2><input type="text" id="g-n" placeholder="Trip to Japan, laptop, licence…" value="'+esc(g.n)+'"><button class="btn" id="g-img">'+SV('cam')+(g.img?' Change photo':' Add a photo')+'</button><input type="file" id="g-f" accept="image/*" style="display:none"><div id="g-pv" style="margin-top:10px">'+(g.img?'<img alt="" src="'+g.img+'" style="width:100%;height:120px;object-fit:cover;border-radius:16px">':'')+'</div><button class="btn go" id="g-ok">Next: amount</button>');
   $('g-img').onclick=()=>$('g-f').click();
   $('g-f').onchange=()=>{const f=$('g-f').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=900,s=Math.min(1,W/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);g.img=c.toDataURL('image/jpeg',.72);$('g-pv').innerHTML='<img alt="" src="'+g.img+'" style="width:100%;height:120px;object-fit:cover;border-radius:16px">'};im.src=r.result};r.readAsDataURL(f)};
-  $('g-ok').onclick=()=>{g.n=$('g-n').value.trim()||'My goal';const fin=()=>{if(isNew)D.goals.push(g);save();render();if(isNew)show('goals');else goalSheet(g.id)};amount({title:g.n,sub:'How much do you need?',ic:'goal',c:g.c,val:g.target||'',next:isNew?'Create goal':'Save',btnc:'#30d158',extra:'<button class="btn gnt" id="g-nt">No target, just save</button>',mount:bb=>{const x=bb.querySelector('#g-nt');if(x)x.onclick=()=>{g.target=0;closeSheet();setTimeout(fin,260)}},onDone:a=>{g.target=a;fin()}})}}
+  $('g-ok').onclick=()=>{g.n=$('g-n').value.trim()||'My goal';const fin=()=>{if(isNew)D.goals.push(g);save();render();if(isNew)show('goals');else goalSheet(g.id)};amount({title:g.n,sub:'How much do you need?',ic:'goal',c:g.c,val:g.target||'',next:isNew?'Create goal':'Save',btnc:'#30d158',allowZero:true,extra:'<button class="btn gnt" id="g-nt">No target, just save</button>',mount:bb=>{const x=bb.querySelector('#g-nt');if(x)x.onclick=e=>{e.preventDefault();e.stopPropagation();g.target=0;closeSheet();fin()}},onDone:a=>{g.target=a>0?a:0;fin()}})}}
 
 /* ---------- onboarding: build the month ---------- */
 let OB=null;
