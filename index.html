@@ -762,6 +762,104 @@ html:not(#_) .btn.ghost{border-radius:999px}
 .gg-add{align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);box-shadow:none;color:rgba(255,255,255,.6)}
 .gg-add svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2}.gg-add span{font-weight:700;font-size:15px}
 .sv-c .lbl{margin-bottom:4px}
+.sv-hero.pl{background:radial-gradient(110% 80% at 100% 0,rgba(10,132,255,.28),transparent 60%),linear-gradient(160deg,rgba(10,132,255,.13),rgba(255,255,255,.03))!important;border-color:rgba(10,132,255,.32)!important}.sv-hero.pl .svh-t small{color:#64d2ff}
+.sv-hero.ps{background:radial-gradient(110% 80% at 100% 0,rgba(191,90,242,.28),transparent 60%),linear-gradient(160deg,rgba(191,90,242,.13),rgba(255,255,255,.03))!important;border-color:rgba(191,90,242,.32)!important}.sv-hero.ps .svh-t small{color:#d9a8ff}.sv-hero.ps .svh-r .a{stroke:#bf5af2}
+.sv-hero.neg.pl,.sv-hero.neg.ps{border-color:rgba(255,69,58,.35)!important}
+.svh-r svg circle{transition:stroke-dasharray .9s}
+@media (min-width:820px){
+ html:not(#_) .hgrid{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:1180px;margin-left:auto;margin-right:auto}
+ html:not(#_) .hgrid>.hb{grid-column:span 2}
+ html:not(#_) .hgrid>.hb.sm{grid-column:span 1}
+ html:not(#_) .hgrid>.hb:is([data-hb="hero"],[data-hb="month"],[data-hb="cover"]){grid-column:1/-1}
+ html:not(#_) #goals{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;max-width:1180px;margin-left:auto;margin-right:auto}
+ html:not(#_) #goals>.sv2,html:not(#_) #goals>.sv-c{margin:0!important}
+ html:not(#_) #goals>.sv2-h,html:not(#_) #goals>.gg{grid-column:1/-1}
+ html:not(#_) #goals>.sv2-h{margin:10px 4px 0}
+ html:not(#_) #goals .gg{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html:not(#_) .wgrid{max-width:1180px;margin-left:auto;margin-right:auto}
+}
+/* v38: one page system */
+.vh{position:relative;padding:20px 20px 16px!important;border-radius:30px!important;overflow:hidden;background:radial-gradient(90% 70% at 100% 0,rgba(48,209,88,.3),transparent 60%),radial-gradient(70% 60% at 0 100%,rgba(10,132,255,.22),transparent 62%),linear-gradient(160deg,#0f2418,#0a1220)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 26px 50px -30px rgba(0,0,0,.95)!important}
+.vh.neg{background:radial-gradient(90% 70% at 100% 0,rgba(255,69,58,.3),transparent 60%),radial-gradient(70% 60% at 0 100%,rgba(255,159,10,.16),transparent 62%),linear-gradient(160deg,#2a0f10,#140a0a)!important}
+.vh::after{content:'';position:absolute;width:220px;height:220px;right:-80px;top:-110px;border-radius:50%;border:1px solid rgba(255,255,255,.06);pointer-events:none}
+.vh-k{display:flex;align-items:center;justify-content:space-between}
+.vh-k small{font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.vh .hrf{position:static!important;width:34px;height:34px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,255,255,.1);color:#fff}
+.vh .hrf svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vh-n{display:block;margin-top:6px;font-size:48px;font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.vh-s{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.65)}
+.vh-s em{font-style:normal;padding:5px 10px;border-radius:999px;background:rgba(48,209,88,.2);color:#7dffa3;font-weight:700;font-size:13px}
+.vh-bar{height:6px;border-radius:3px;background:rgba(48,209,88,.35);margin:16px 0 14px;overflow:hidden}
+.vh-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#ff9f0a,#ff453a)}
+.vh-st{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.vh-st span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vh-st small{font-size:11.5px;font-weight:650;color:rgba(255,255,255,.55);white-space:nowrap}
+.vh-st b{font-size:16px;font-weight:750;white-space:nowrap}.vh-st b.g{color:#30d158}.vh-st b.s{color:#64d2ff}
+.vh-acc{display:flex;align-items:center;gap:12px;width:100%;margin-top:16px;padding:12px 14px;border-radius:20px;border:0;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#fff;text-align:left;font:inherit}
+.vh-ai{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(10,132,255,.25);color:#64d2ff;flex:none}
+.vh-ai svg,.vh-acc>svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vh-acc>svg{transform:rotate(180deg);color:rgba(255,255,255,.4);flex:none;width:16px}
+.vh-acc>span:nth-child(2){display:flex;flex-direction:column}.vh-acc small{font-size:11.5px;color:rgba(255,255,255,.55);font-weight:650}.vh-acc b{font-size:17px;font-weight:750}
+.vh-al{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.vh-al em{font-style:normal;font-size:12px;color:rgba(255,255,255,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.vh-al em b{font-size:12px;color:#fff;font-weight:700}
+/* accounts */
+.va{background:radial-gradient(90% 70% at 100% 0,rgba(10,132,255,.32),transparent 60%),radial-gradient(70% 60% at 0 100%,rgba(191,90,242,.2),transparent 62%),linear-gradient(160deg,#0b1730,#0d0b1c)!important}
+.va-bar{height:8px!important;margin:16px 0 12px!important;border-radius:4px;overflow:hidden;display:flex;gap:3px}
+.va-sp{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.va-sp button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;border:0;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);color:#fff;text-align:left;font:inherit}
+.va-sp button.on{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.va-sp i{width:10px;height:10px;border-radius:50%;flex:none}.va-sp .personal i{background:#30d158}.va-sp .bank i{background:#0a84ff}
+.va-sp span{display:flex;flex-direction:column}.va-sp small{font-size:12px;color:rgba(255,255,255,.6);font-weight:650}.va-sp b{font-size:17px;font-weight:750}
+.va-h{display:flex;align-items:baseline;gap:8px;margin:20px 4px 10px}.va-h b{font-size:22px;font-weight:800;letter-spacing:-.025em}.va-h small{color:var(--muted);font-weight:600}
+.va-cards{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 12px;padding:2px 16px 6px;scroll-snap-type:x mandatory}
+.va-c{flex:none;width:158px;min-height:128px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:flex-start;padding:13px;border-radius:24px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:radial-gradient(120% 80% at 100% 0,color-mix(in srgb,var(--c) 32%,transparent),transparent 65%),linear-gradient(165deg,color-mix(in srgb,var(--c) 14%,#0d0d10),#0b0b0e);color:#fff;text-align:left;font:inherit;opacity:.72;transition:opacity .2s,transform .18s}
+.va-c.on{opacity:1;border-color:color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 14px 30px -18px var(--c),inset 0 1px 0 rgba(255,255,255,.12)}
+.va-c:active{transform:scale(.96)}
+.va-ci{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.14);margin-bottom:auto}.va-ci svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.va-c small{margin-top:14px;font-size:13px;font-weight:650;color:rgba(255,255,255,.75);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.va-c b{font-size:21px;font-weight:800;letter-spacing:-.03em}
+.va-c em{font-style:normal;font-size:11.5px;font-weight:700;margin-top:3px}.va-c em.up{color:#30d158}.va-c em.dn{color:#ff6961}
+.va-add{width:90px;align-items:center;justify-content:center;gap:6px;border:1.5px dashed rgba(255,255,255,.18);background:rgba(255,255,255,.03);opacity:1}.va-add svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2}.va-add small{margin:0}
+.va-act{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.va-act button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;border:0;background:none;color:#fff;font:600 12.5px/1 -apple-system,system-ui,sans-serif}
+.va-act i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,rgba(255,255,255,.04));color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 35%,transparent)}
+.va-act i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.va-bud{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;margin-top:16px;padding:14px 0 2px;border:0;border-top:1px solid rgba(255,255,255,.07);background:none;color:#fff;text-align:left;font:inherit}
+.va-bud span{display:flex;flex-direction:column}.va-bud span.r{align-items:flex-end}.va-bud small{font-size:12px;color:var(--muted);font-weight:650}.va-bud b{font-size:19px;font-weight:800}
+.va-bud .bar{grid-column:1/-1;margin-top:10px}
+/* every page: same rhythm */
+html:not(#_) main>section>.card,html:not(#_) .hgrid{margin-bottom:14px}
+html:not(#_) .hb .card .lbl small,html:not(#_) .lsth small{font-size:18px!important;font-weight:780!important;letter-spacing:-.02em!important;text-transform:none!important;color:var(--text)!important}
+html:not(#_) .bkup,html:not(#_) .card.bk{padding:12px 14px!important}
+@media (min-width:820px){html:not(#_) .va-cards{margin:0 0 12px;padding:2px 0 6px;flex-wrap:wrap;overflow:visible}html:not(#_) .va-c{width:190px}}
+html:not(#_):not(#_1) .row.rep{background:transparent!important;box-shadow:none!important}html:not(#_) .rtag{background:rgba(255,255,255,.08)!important;color:var(--muted)!important}
+/* v39: one hero number, 8-pt grid, type scale, full-bleed ambient hero, layered glass */
+:root{--t1:12px;--t2:13px;--t3:15px;--t4:17px;--t5:22px;--t6:34px;--t7:56px}
+.rd .rc.u{font-size:.42em;vertical-align:baseline;opacity:.75;margin-left:.04em}
+.rd .rc.u .s,.rd .rc.u b{line-height:1}
+small.u{font-size:.45em;font-weight:700;opacity:.7;margin-left:.08em;letter-spacing:0}
+html:not(#_) .card{padding:16px;border-radius:24px}
+html:not(#_) .lbl{font-size:var(--t4)}
+html:not(#_) .row{padding-top:8px;padding-bottom:8px}
+html:not(#_) .nm b{font-size:var(--t3)}html:not(#_) .nm small{font-size:var(--t2)}
+/* home hero: full bleed, ambient light, glass layer */
+html:not(#_):not(#_1) .hgrid>.hb[data-hb="hero"]{margin:-8px -16px 0}
+html:not(#_):not(#_1) .vh:not(.va){border-radius:0 0 32px 32px!important;border:0!important;padding:24px 24px 16px!important;min-height:360px;display:flex;flex-direction:column;
+ background:radial-gradient(140% 60% at 50% 118%,rgba(120,200,255,.55) 0%,rgba(40,110,200,.35) 22%,rgba(10,30,70,0) 48%),radial-gradient(60% 40% at 85% 8%,rgba(48,209,88,.28),transparent 70%),radial-gradient(1.2px 1.2px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 32% 34%,rgba(255,255,255,.8) 50%,transparent 51%),radial-gradient(1.4px 1.4px at 68% 16%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 82% 42%,rgba(255,255,255,.7) 50%,transparent 51%),radial-gradient(1px 1px at 46% 10%,rgba(255,255,255,.6) 50%,transparent 51%),linear-gradient(180deg,#03060f 0%,#071226 55%,#0b1d3c 100%)!important;box-shadow:0 30px 60px -36px rgba(40,120,255,.6)!important}
+html:not(#_):not(#_1) .vh.neg:not(.va){background:radial-gradient(140% 60% at 50% 118%,rgba(255,140,90,.5) 0%,rgba(200,60,40,.32) 22%,transparent 48%),radial-gradient(1.2px 1.2px at 12% 20%,#fff 50%,transparent 51%),radial-gradient(1.4px 1.4px at 68% 16%,#fff 50%,transparent 51%),linear-gradient(180deg,#0b0405 0%,#1d0a0c 60%,#2a0e10 100%)!important}
+html:not(#_):not(#_1) .vh:not(.va)::after{content:'';position:absolute;left:-20%;right:-20%;bottom:-66%;height:110%;border-radius:50%;border:0;background:radial-gradient(closest-side,rgba(0,0,0,0) 92%,rgba(150,215,255,.55) 97%,rgba(150,215,255,0) 100%);pointer-events:none;width:auto;top:auto}
+html:not(#_):not(#_1) .vh:not(.va) .vh-k small{color:rgba(255,255,255,.7)}
+html:not(#_):not(#_1) .vh:not(.va) .vh-n{font-size:var(--t7);margin-top:16px;letter-spacing:-.05em}
+html:not(#_):not(#_1) .vh:not(.va) .vh-s{font-size:var(--t3)}
+html:not(#_):not(#_1) .vh:not(.va) .vh-glass{position:relative;z-index:1;margin-top:auto;padding:16px;border-radius:24px;background:rgba(255,255,255,.08);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.18),0 20px 40px -20px rgba(0,0,0,.8)}
+html:not(#_):not(#_1) .vh:not(.va) .vh-bar{margin:0 0 16px;height:4px;background:rgba(255,255,255,.16)}
+html:not(#_):not(#_1) .vh:not(.va) .vh-bar i{background:linear-gradient(90deg,#ffb340,#ff6a3d)}
+html:not(#_):not(#_1) .vh:not(.va) .vh-acc{margin-top:8px;background:rgba(0,0,0,.22);border-radius:20px}
+html:not(#_) .vh-st small{font-size:var(--t1)}html:not(#_) .vh-st b{font-size:var(--t4)}
+@media (min-width:820px){html:not(#_):not(#_1) .hgrid>.hb[data-hb="hero"]{margin:0}html:not(#_):not(#_1) .vh:not(.va){border-radius:32px!important;min-height:340px}}
+.rd{display:inline-flex!important;align-items:flex-end}.rd .rc.u{margin-bottom:.09em}.rd .rc.u.tx b{padding:0 .02em}
+html:not(#_) :is(.svh-t,.sv2-t)>b,html:not(#_) .va-c>b,html:not(#_) .gg-c>b{white-space:nowrap}
+html:not(#_) small.u{display:inline!important;font:inherit;font-size:.45em!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important;color:inherit!important}
 </style>
 <script>try{if(localStorage.getItem('pin_vault_hash'))document.documentElement.classList.add('locked')}catch(e){}</script>
 </head>
@@ -900,7 +998,9 @@ function forecast(){/* current month, day by day, from today's balance */
 
 /* ---------- rolling digits ---------- */
 function roll(el,str){const cs=[...String(str)];let cols=[...el.children];while(cols.length>cs.length){cols[0].remove();cols=[...el.children]}while(cols.length<cs.length){const c=document.createElement('span');c.className='rc';c.innerHTML='<span class="s">'+'0123456789'.split('').map(x=>'<i>'+x+'</i>').join('')+'</span><b></b>';el.prepend(c);cols=[...el.children]}
-  cs.forEach((ch,i)=>{const c=cols[i];if(/\d/.test(ch)){c.classList.remove('tx');c.querySelector('.s').style.transform='translateY('+(-ch*10)+'%)'}else{c.classList.add('tx');c.querySelector('b').textContent=ch}})}
+  const ci=String(str).lastIndexOf(',');cs.forEach((ch,i)=>{cols[i].classList.toggle('u',(ci>=0&&i>=ci)||ch==='€'||(i>=cs.length-2&&/\s/.test(ch)))});cs.forEach((ch,i)=>{const c=cols[i];if(/\d/.test(ch)){c.classList.remove('tx');c.querySelector('.s').style.transform='translateY('+(-ch*10)+'%)'}else{c.classList.add('tx');c.querySelector('b').textContent=ch}})}
+function unitize(){document.querySelectorAll('.svh-t>b,.sv2-t>b,.va-c>b,.gg-c>b,.svs-h>b,.wh-d b,.hsv b,.vh-acc b,.va-sp b,.va-bud b').forEach(b=>{if(b.children.length)return;const t=b.textContent,m=t.match(/^(.*?)((?:,\d+)?\s?€)$/);if(m&&m[1])b.innerHTML=esc(m[1].trim())+'<small class="u">'+esc(m[2].trim())+'</small>'})}
+try{let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;unitize()})}).observe(document.documentElement,{childList:true,subtree:true})}catch(_){}
 const rd=(id,str)=>'<span class="rd" id="'+id+'" data-v="'+esc(str)+'"></span>';
 function rollAll(root){(root||document).querySelectorAll('.rd[data-v]').forEach(e=>{roll(e,e.dataset.v);e.removeAttribute('data-v')})}
 
@@ -940,9 +1040,12 @@ function rHome(){let h='';const B={};const mn=MN[TODAY.getMonth()];
   /* one way to count: what came in this month, minus what went out. That is what's left */
   const L=spentMonth(),inn=sum(L.filter(t=>t.a>0),t=>t.a),out0=-sum(L.filter(t=>t.a<0),t=>t.a),mk0=mkey(TODAY),svm=-sum(Object.values(D.acc).flatMap(a=>a.tx).filter(t=>t.cat==='goal'&&t.d&&t.d.startsWith(mk0)),t=>t.a),out=out0+svm,left=inn-out;
   const d0=new Date(TODAY.getFullYear(),TODAY.getMonth(),1),rest=events(d0).filter(e=>e.day>TODAY.getDate()),rIn=sum(rest.filter(e=>e.amt>0),e=>e.amt),rOut=-sum(rest.filter(e=>e.amt<0),e=>e.amt),end=left+rIn-rOut;
-  B.hero='<div class="card span hero2 '+(left<0?'neg':'pos')+'"><button class="hrf" data-act="recount" aria-label="Recount"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button><small>Left · '+mn+'</small><b class="num '+(left<0?'red':'')+'">'+(left<0?'−':'')+rd('hl',fmt(Math.abs(left)))+'</b>'+
-    '<div class="eq"><span class="in"><i>In</i><b class="num">+'+fmt(inn)+'</b></span><span class="out"><i>Out</i><b class="num">−'+fmt(out)+'</b></span>'+'</div>'+
-    (rest.length?'<div class="eom"><span>End of month, after what\'s still planned</span><b class="num '+(end<0?'red':'')+'">'+(end<0?'−':'')+fmt(Math.abs(end))+'</b></div>':'')+'</div>';
+  {const dl=dim(TODAY)-TODAY.getDate()+1,X=(()=>{try{return svData()}catch(_){return null}})(),AK=Object.keys(D.acc),bal=sum(Object.values(D.acc),x=>x.bal),pc=inn>0?Math.min(1,out/inn):(out>0?1:0),per=Math.max(0,X?X.per:left/dl);
+   B.hero='<div class="card span vh '+(left<0?'neg':'pos')+'"><div class="vh-k"><small>'+mn+' \u00b7 '+dl+' day'+(dl>1?'s':'')+' left</small><button class="hrf" data-act="recount" aria-label="Recount"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg></button></div>'+
+    '<b class="vh-n num">'+(left<0?'\u2212':'')+rd('hl',fmt(Math.abs(left)))+'</b><div class="vh-s">'+(left<0?'Spent more than came in':'Left this month')+(left>0&&hasPlan()?'<em class="num">'+fmt0(per)+' a day</em>':'')+'</div>'+
+    '<div class="vh-glass"><div class="vh-bar"><i style="width:'+(pc*100).toFixed(0)+'%"></i></div>'+
+    '<div class="vh-st"><span><small>In</small><b class="num g">+'+fmt0(inn)+'</b></span><span><small>Spent</small><b class="num">'+fmt0(out0)+'</b></span><span><small>Saved</small><b class="num s">'+fmt0(Math.max(0,svm))+'</b></span>'+(rest.length?'<span><small>End of month</small><b class="num '+(end<0?'red':'')+'">'+(end<0?'\u2212':'')+fmt0(Math.abs(end))+'</b></span>':'')+'</div>'+
+    '<button class="vh-acc" data-act="gotab" data-t="accounts"><span class="vh-ai">'+SV('wallet')+'</span><span><small>Balance</small><b class="num">'+fmt(bal)+'</b></span><span class="vh-al">'+(AK.length>1?AK.slice(0,3).map(k=>'<em>'+esc(D.acc[k].name)+' <b class="num">'+fmt0(D.acc[k].bal)+'</b></em>').join(''):'')+'</span>'+SV('back')+'</button></div></div>'}
   {const AK=Object.keys(D.acc),bal=sum(Object.values(D.acc),x=>x.bal);B.bal='<button class="card span hbal" data-act="gotab" data-t="accounts"><span><small>Balance'+(AK.length>1?' · '+AK.length+' accounts':' · '+esc(D.acc[AK[0]].name))+'</small><b class="num '+(bal<0?'red':'')+'">'+fmt(bal)+'</b></span>'+(AK.length>1?'<span class="hbl">'+AK.map(k=>'<em>'+esc(D.acc[k].name)+' <b class="num">'+fmt0(D.acc[k].bal)+'</b></em>').join('')+'</span>':'')+SV('back')+'</button>'}
   /* the list: what you need or want to buy */
   {RT.list=Array.isArray(RT.list)?RT.list:[];const L=RT.list,open=L.filter(x=>!x.d),done=L.filter(x=>x.d),tot=sum(open.filter(x=>x.p>0),x=>x.p);
@@ -988,8 +1091,8 @@ function recapCard(force){const t=TODAY;if(!force&&t.getDate()>7)return '';const
 /* ---------- home layout: order, hide, size, move ---------- */
 const HB={save:['Safe to spend',0],cover:['Covered',0],hero:['Left this month',0],bal:['Balance',1],list:['My list',0],soon:['Still to come',0],month:['This month',0],daily:['Per day',1],top:['Top spending',1],goals:['Goals',1],glob:['All accounts',0],note:['Note',0]};
 const HBI={cover:'coin',hero:'chart',bal:'bank',list:'bag',soon:'repeat',month:'receipt',daily:'flame',top:'chart',goals:'spark',glob:'bank',note:'edit'};
-function hcfg(){let c=RT.home;if(!c||!Array.isArray(c.order))c=RT.home={order:['hero','bal','list','soon','month'],off:['daily','top','goals','glob','note'],sz:{},note:''};
-  Object.keys(HB).forEach(k=>{if(!c.order.includes(k)&&!c.off.includes(k)){if(k==='save')c.order.splice(Math.min(1,c.order.length),0,k);else if(k==='cover')c.order.splice(Math.min(2,c.order.length),0,k);else c.off.push(k)}});c.order=c.order.filter(k=>HB[k]);c.off=c.off.filter(k=>HB[k]&&!c.order.includes(k));c.sz=c.sz||{};return c}
+function hcfg(){if(!RT.homeV38){RT.homeV38=1;RT.home=null}let c=RT.home;if(!c||!Array.isArray(c.order))c=RT.home={order:['hero','soon','list','month'],off:['save','bal','cover','daily','top','goals','glob','note'],sz:{},note:''};
+  Object.keys(HB).forEach(k=>{if(!c.order.includes(k)&&!c.off.includes(k)){c.off.push(k)}});c.order=c.order.filter(k=>HB[k]);c.off=c.off.filter(k=>HB[k]&&!c.order.includes(k));c.sz=c.sz||{};return c}
 let HED=false;
 function homeLay(B,X){const c=hcfg(),dl=dim(TODAY)-TODAY.getDate()+1;
   B.daily='<div class="card hx hday"><small>Per day</small><b class="num '+(X.end<0?'red':'')+'">'+(X.end<0?'−':'')+fmt0(Math.abs(X.end)/dl)+'</b><i>for '+dl+' day'+(dl>1?'s':'')+' left</i></div>';
@@ -1060,7 +1163,7 @@ function svS(){D.save=D.save||{};const S=D.save;S.t=+S.t||0;S.rx=S.rx||{};S.sw=S
 function svGoal(){savedGoal(RT);return RT.goals.find(g=>g.sv)}
 function toSaved(a,why){a=Math.round((+a||0)*100)/100;if(a<=0)return false;const g=svGoal();if(!g)return false;const from=RT.cur;g.by=g.by||{personal:0,bank:0};g.by[from]=Math.round(((g.by[from]||0)+a)*100)/100;g.saved=Math.round(((g.by.personal||0)+(g.by.bank||0))*100)/100;
   const A=gAcc(from);A.bal-=a;A.tx.push({id:uid(),a:-a,r:'To Saved'+(why?' · '+why:''),cat:'goal',d:iso(new Date())});save();vib(12);return true}
-function svData(){const S=svS(),M=month(TODAY),mk=mkey(TODAY),td=TODAY.getDate(),tx=allTx().filter(t=>t.d&&t.d.startsWith(mk));
+function svData(dt){dt=dt||TODAY;const S=svS(),M=month(dt),mk=mkey(dt),td=M.past?M.N:M.isCur?TODAY.getDate():0,tx=allTx().filter(t=>t.d&&t.d.startsWith(mk));
   const svm=-sum(Object.values(D.acc).flatMap(a=>a.tx).filter(t=>t.cat==='goal'&&t.d&&t.d.startsWith(mk)),t=>t.a);
   const inc=Math.max(M.inc,M.gains),pool=inc-M.fix-Math.max(S.t,svm),safe=pool-M.varA,per=safe/Math.max(1,M.daysLeft);
   const spend=tx.filter(t=>t.a<0&&t.cat!=='goal'&&t.cat!=='move'&&!t.rec&&!t.auto);
@@ -1069,10 +1172,14 @@ function svData(){const S=svS(),M=month(TODAY),mk=mkey(TODAY),td=TODAY.getDate()
   const pd=new Date(TODAY.getFullYear(),TODAY.getMonth()-1,1),pk=mkey(pd),pm=mTot(pk),sweep=td<=12&&pm.n&&pm.s>1&&!S.sw[pk]?Math.floor(pm.s):0;
   const subs=sum(D.plan.subs,x=>x.amt),cut=sum(D.plan.subs.filter(x=>S.cx[x.id]),x=>x.amt);
   return{S,M,mk,svm,inc,pool,safe,per,ru,ruAll,ns,st,td,pk,pd,sweep,subs,cut}}
-function svHero(){const X=svData(),{S,M}=X,used=Math.max(0,X.pool)?Math.min(1,M.varA/Math.max(1,X.pool)):1,r=40,C=2*Math.PI*r;
+function svHero(dt,act){if(dt&&(act===false||month(dt).k>mkey(TODAY)))return svPlanHero(dt);const X=svData(dt),{S,M}=X;if(M.past){const sv=Math.max(0,X.svm),lf=X.inc-M.fix-M.varA-sv;return svPastHero(X,sv,lf)}const used=Math.max(0,X.pool)?Math.min(1,M.varA/Math.max(1,X.pool)):1,r=40,C=2*Math.PI*r;
   return '<div class="card sv-hero'+(X.safe<0?' neg':'')+'"><div class="svh-t"><small>Safe to spend</small><b class="num">'+(X.safe<0?'−':'')+fmt0(Math.abs(X.safe))+'</b><span>'+(X.safe>0?fmt0(X.per)+' a day for '+M.daysLeft+' day'+(M.daysLeft>1?'s':''):'Over budget this month')+'</span></div>'+
    '<div class="svh-r"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="'+r+'" class="t"/><circle cx="50" cy="50" r="'+r+'" class="a" style="stroke-dasharray:'+(used*C).toFixed(1)+' '+C.toFixed(1)+'"/></svg><span><b class="num">'+Math.round(used*100)+'%</b><small>spent</small></span></div>'+
    '<div class="svh-f"><span><small>In</small><b class="num">'+fmt0(X.inc)+'</b></span><span><small>Fixed</small><b class="num">'+fmt0(M.fix)+'</b></span><span><small>Save</small><b class="num g">'+fmt0(Math.max(S.t,X.svm))+'</b></span><span><small>Spent</small><b class="num">'+fmt0(M.varA)+'</b></span></div></div>'}
+function svPlanHero(dt){const M=month(dt),S=svS(),T=S.t,free=M.inc-M.fix-T-M.varP,parts=[[M.fix,'#d4a64a'],[M.varP,'#0a84ff'],[T,'#30d158'],[Math.max(0,free),'rgba(255,255,255,.16)']],tot=Math.max(1,M.inc);
+  return '<div class="card sv-hero pl'+(free<0?' neg':'')+'"><div class="svh-t"><small>Planned · '+MN[dt.getMonth()]+'</small><b class="num">'+(free<0?'−':'')+fmt0(Math.abs(free))+'</b><span>'+(free<0?'Plan is over your income':'Left after the plan')+'</span></div><div class="svh-r"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>'+donut(parts.map(([v,c])=>({v,c})),46,14)+'</svg><span><b class="num">'+Math.round(Math.max(0,free)/tot*100)+'%</b><small>free</small></span></div><div class="svh-f"><span><small>In</small><b class="num">'+fmt0(M.inc)+'</b></span><span><small>Fixed</small><b class="num">'+fmt0(M.fix)+'</b></span><span><small>Save</small><b class="num g">'+fmt0(T)+'</b></span><span><small>Budgets</small><b class="num">'+fmt0(M.varP)+'</b></span></div></div>'}
+function svPastHero(X,sv,lf){const M=X.M,S=X.S,ok=S.t?sv>=S.t:sv>0;
+  return '<div class="card sv-hero ps'+(lf<0?' neg':'')+'"><div class="svh-t"><small>'+MN[+M.k.slice(5)-1]+' review</small><b class="num">'+(lf<0?'−':'')+fmt0(Math.abs(lf))+'</b><span>'+(lf<0?'Spent more than came in':'Left at the end of the month')+'</span></div><div class="svh-r"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" class="t"/><circle cx="50" cy="50" r="40" class="a" style="stroke-dasharray:'+((S.t?Math.min(1,sv/S.t):sv>0?1:0)*251.3).toFixed(1)+' 251.3"/></svg><span><b class="num">'+fmt0(sv)+'</b><small>'+(S.t?(ok?'target met':'of '+fmt0(S.t)):'saved')+'</small></span></div><div class="svh-f"><span><small>In</small><b class="num">'+fmt0(X.inc)+'</b></span><span><small>Fixed</small><b class="num">'+fmt0(M.fix)+'</b></span><span><small>Saved</small><b class="num g">'+fmt0(sv)+'</b></span><span><small>Spent</small><b class="num">'+fmt0(M.varA)+'</b></span></div></div>'}
 function svCard(){const X=svData(),{S}=X,tf=S.t?Math.min(1,X.svm/S.t):0,left=Math.max(0,Math.round((S.t-X.svm)*100)/100),MNs=m=>MN[m.getMonth()];
   let h='<div class="card sv-c"><div class="lbl">Ways to save</div>';
   h+='<button class="sv-r sv-tg" data-sv="target"><span class="sv-i" style="--c:#30d158">'+SV('goal')+'</span><span class="sv-m"><b>'+(S.t?'Save '+fmt0(S.t)+' a month':'Set a monthly target')+'</b><small>'+(S.t?fmt0(X.svm)+' saved this month'+(left?' · '+fmt0(left)+' to go':' · done'):'Pay yourself first, then spend')+'</small>'+(S.t?'<i class="sv-bar"><u style="width:'+(tf*100).toFixed(0)+'%"></u></i>':'')+'</span>'+(S.t&&left?'<em class="sv-go" data-sv="now">Save '+fmt0(Math.min(left,Math.max(0,total())))+'</em>':'<em class="sv-ch">\u203a</em>')+'</button>';
@@ -1099,7 +1206,7 @@ function rBudget(){const M=month(VM),act=ST.bm!=='planned';let h='<div style="di
   const G=D.plan.groups,inc=M.inc,fix=act?M.fixA:M.fix,vv=act?M.varA:M.varP,sav=inc-fix-vv,rate=inc?Math.round(sav/inc*100):0;
   const segs=[{v:fix,c:'#d4a64a'}].concat(G.map(g=>({v:act?M.spentG[g.id]||0:g.b,c:g.c}))).concat([{v:Math.max(0,sav),c:'rgba(255,255,255,.18)'}]);
   {let I0=inc,O0=fix+vv;if(act){const L=spentMonth(mkey(VM));I0=sum(L.filter(t=>t.a>0),t=>t.a);O0=-sum(L.filter(t=>t.a<0),t=>t.a)}const S0=I0-O0;
-  h+='<div class="wgrid">'+(act&&M.isCur?svHero()+whereCard(M)+svLink():'<div class="card bsum"><div class="bs3"><span><small>In</small><b class="num green">+'+fmt0(I0)+'</b></span><span><small>Out</small><b class="num">−'+fmt0(O0)+'</b></span><span><small>'+(act?'Left':'Saved')+'</small><b class="num '+(S0<0?'red':'')+'">'+(S0<0?'−':'')+fmt0(Math.abs(S0))+'</b></span></div><div class="split"><i style="width:'+Math.min(100,I0?O0/Math.max(1,I0)*100:0)+'%;background:linear-gradient(90deg,#ff453a,#ff9f0a)"></i><i style="flex:1;background:#30d158"></i></div></div>')}
+  h+='<div class="wgrid">'+(1?svHero(VM,act)+whereCard(M,VM,act)+(M.isCur||!act?svLink():''):'<div class="card bsum"><div class="bs3"><span><small>In</small><b class="num green">+'+fmt0(I0)+'</b></span><span><small>Out</small><b class="num">−'+fmt0(O0)+'</b></span><span><small>'+(act?'Left':'Saved')+'</small><b class="num '+(S0<0?'red':'')+'">'+(S0<0?'−':'')+fmt0(Math.abs(S0))+'</b></span></div><div class="split"><i style="width:'+Math.min(100,I0?O0/Math.max(1,I0)*100:0)+'%;background:linear-gradient(90deg,#ff453a,#ff9f0a)"></i><i style="flex:1;background:#30d158"></i></div></div>')}
   h+='<div class="card"><div class="lbl">Income<span class="r num" style="color:var(--text)">'+fmt0(inc)+'</span></div>'+D.plan.income.map(x=>'<div class="row" data-act="item" data-kind="income" data-id="'+x.id+'">'+tile('coin','#30d158')+'<div class="nm"><b>'+esc(x.n||'Income')+'</b><small>Every month, on the '+x.day+'</small></div><div class="am num green">'+fmt(x.amt)+'</div></div>').join('')+'<button class="btn ghost" data-act="pick" data-kind="income">'+SV('plus')+' Add income</button></div>';
   h+='<div class="card"><div class="lbl">Spending by group<span class="r num" style="color:var(--text)">'+fmt0(act?M.varA:M.varP)+'</span></div>'+G.map(g=>{const s=M.spentG[g.id]||0,b=g.b,f=b?s/b:s?1:0;return '<div class="row" data-act="group" data-id="'+g.id+'">'+tile(g.ic,g.c)+'<div class="nm"><b>'+esc(g.n)+'</b><div class="bar'+(b&&s>b?' over':'')+'" style="--c:'+g.c+'"><i style="width:'+Math.min(100,f*100)+'%"></i></div></div><div class="am num" style="text-align:right">'+fmt0(s)+'<small style="display:block;font-size:12px;color:var(--muted);font-weight:500">of '+fmt0(b)+'</small></div></div>'}).join('')+'<button class="btn ghost" data-act="pick" data-kind="groups">'+SV('plus')+' Add group</button></div>';
   const OR=D.plan.ord||[],oi=(k,x)=>{const i=OR.indexOf(k+':'+x.id);return i<0?1e4+x.day:i};const FS=[...D.plan.fixed.map(x=>['fixed',x]),...D.plan.subs.map(x=>['subs',x])].sort((a,b)=>oi(a[0],a[1])-oi(b[0],b[1])||a[1].day-b[1].day);
@@ -1127,10 +1234,10 @@ const gAcc=k=>{const sp=RT.sp[k];return sp.acc[Object.keys(sp.acc)[0]]};
 const gSplit=g=>'<div class="gsp">'+['personal','bank'].map(k=>'<span class="'+k+'"><i></i>'+SPN[k]+' <b class="num">'+fmt0(g.by[k]||0)+'</b></span>').join('')+'</div>';
 const gBar=g=>{if(!(g.target>0))return '';const T=Math.max(1,g.target),p=Math.min(1,(g.by.personal||0)/T),b=Math.min(1-p,(g.by.bank||0)/T);return '<div class="gb2"><i class="personal" style="width:'+p*100+'%"></i><i class="bank" style="width:'+b*100+'%"></i></div>'};
 function donut(seg,r,w){const C=2*Math.PI*r,T=seg.reduce((a,s)=>a+Math.max(0,s.v),0)||1;let o=0;return seg.filter(s=>s.v>0).map(s=>{const L=s.v/T*C,g=seg.length>1?Math.min(3,L*.3):0,el='<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+s.c+'" stroke-width="'+w+'" stroke-linecap="butt" stroke-dasharray="'+Math.max(0,L-g).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-o).toFixed(2)+'"/>';o+=L;return el}).join('')}
-function whereCard(M){const G=D.plan.groups,X=svData(),saved=Math.max(X.S.t,X.svm),free=Math.max(0,X.inc-M.fix-M.varA-saved);
-  const seg=[{n:'Fixed',v:M.fix,c:'#d4a64a'}].concat(G.map(g=>({n:g.n,v:M.spentG[g.id]||0,c:g.c}))).concat([{n:'Saved',v:saved,c:'#30d158'},{n:'Free',v:free,c:'rgba(255,255,255,.16)'}]);
+function whereCard(M,dt,act){const G=D.plan.groups,X=svData(dt),pl=act===false||M.k>mkey(TODAY),saved=pl?X.S.t:M.past?Math.max(0,X.svm):Math.max(X.S.t,X.svm),inc=pl?M.inc:X.inc,free=Math.max(0,inc-M.fix-(pl?M.varP:M.varA)-saved);
+  const seg=[{n:'Fixed',v:M.fix,c:'#d4a64a'}].concat(G.map(g=>({n:g.n,v:pl?g.b:(M.spentG[g.id]||0),c:g.c}))).concat([{n:'Saved',v:saved,c:'#30d158'},{n:'Free',v:free,c:'rgba(255,255,255,.16)'}]);
   const L=seg.filter(s=>s.v>0);
-  return '<div class="card wh"><div class="lbl">Where it goes</div><div class="wh-b"><div class="wh-d"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="16"/>'+donut(seg,46,16)+'</svg><span><b class="num">'+fmt0(X.inc)+'</b><small>in</small></span></div><div class="wh-l">'+L.map(s=>'<span><i style="background:'+s.c+'"></i><em>'+esc(s.n)+'</em><b class="num">'+fmt0(s.v)+'</b></span>').join('')+'</div></div></div>'}
+  return '<div class="card wh"><div class="lbl">Where it goes</div><div class="wh-b"><div class="wh-d"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="16"/>'+donut(seg,46,16)+'</svg><span><b class="num">'+fmt0(inc)+'</b><small>in</small></span></div><div class="wh-l">'+L.map(s=>'<span><i style="background:'+s.c+'"></i><em>'+esc(s.n)+'</em><b class="num">'+fmt0(s.v)+'</b></span>').join('')+'</div></div></div>'}
 function rGoals(){savedGoal(RT);const G=RT.goals,tot=sum(G,g=>g.saved),mk=mkey(TODAY);let mo=0;try{['personal','bank'].forEach(k=>Object.values(RT.sp[k].acc).forEach(a=>a.tx.forEach(t=>{if(t.cat==='goal'&&t.d&&t.d.startsWith(mk))mo-=t.a})))}catch(_){}
   const seg=G.map(g=>({v:g.saved,c:g.c||'#0a84ff'}));
   let h='<div class="sv2"><div class="sv2-t"><small>Saved</small><b class="num">'+fmt0(tot)+'</b><span class="'+(mo>0?'up':'')+'">'+(mo>0?'+'+fmt0(mo)+' this month':mo<0?'−'+fmt0(-mo)+' this month':'Nothing yet this month')+'</span></div><div class="sv2-d"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="14"/>'+(tot>0?donut(seg,44,14):'')+'</svg><span>'+SV('goal')+'</span></div>'+
@@ -1147,13 +1254,14 @@ function savCard(){const G=RT.goals||[],tot=sum(G,g=>g.saved);if(!G.length)retur
 const allAccs=()=>['personal','bank'].flatMap(sk=>Object.keys(RT.sp[sk].acc).map(k=>({sk,k,A:RT.sp[sk].acc[k]})));
 const accLab=x=>x.A.name===SPN[x.sk]||x.A.name==='Personnal'?x.A.name:SPN[x.sk]+' · '+x.A.name;
 function rAcc(){if(!D.acc[ST.acc])ST.acc=mainK();const k=ST.acc,A=D.acc[k],m=mkey(TODAY),ML=actItems(k).filter(t=>String(t.d||'').startsWith(m)&&t.cat!=='move'&&t.cat!=='goal'),spent=-sum(ML.filter(t=>t.a<0),t=>t.a),f=A.budget?spent/A.budget:0,AK=Object.keys(D.acc),c=A.c||(RT.cur==='bank'?'#0a84ff':'#30d158');
-  const tb=x=>sum(Object.values(RT.sp[x].acc),a=>a.bal),SVD=sum(RT.goals||[],g=>g.saved),G=tb('personal')+tb('bank'),mv=sum(ML,t=>t.a);
-  let h='<div class="card aall"><div class="aah"><div><small>All accounts</small><b class="num">'+rd('gt',fmt(G))+'</b></div><button class="ibtn" data-act="xfer" aria-label="Move money">'+SV('swap')+'</button></div><div class="gbar">'+['personal','bank'].map(x=>'<i class="'+x+'" style="flex:'+Math.max(0.0001,tb(x))+'"></i>').join('')+'</div>'+
-    '<div class="alg">'+['personal','bank'].map(x=>'<button data-act="space" data-k="'+x+'" class="'+x+(x===RT.cur?' on':'')+'"><i></i>'+SPN[x]+'<b class="num">'+fmt0(tb(x))+'</b></button>').join('')+'</div></div>';
-  h+='<div class="card acur" style="--c:'+c+'"><div class="ach2"><button class="acyc" data-act="'+(AK.length>1?'accsw':'accedit')+'">'+tile(A.ic||'wallet',c)+'<span><b>'+esc(A.name)+'</b>'+(AK.length>1?'<small>'+(AK.indexOf(k)+1)+' of '+AK.length+' · tap to switch</small>':'<small>'+SPN[RT.cur]+'</small>')+'</span></button><button class="ibtn" data-act="accedit" aria-label="Edit account">'+SV('edit')+'</button><button class="ibtn" data-act="accadd" aria-label="Add account">'+SV('plus')+'</button></div>'+
-    '<div class="abal num">'+rd('ab',fmt(A.bal))+'</div><div class="amo '+(mv>=0?'green':'red')+'">'+(mv>=0?'+':'−')+fmt(Math.abs(mv))+' this month</div>'+
-    '<button class="abud" data-act="accbud"><span><small>Spent vs budget</small><b class="num">'+fmt0(spent)+' <i>of '+fmt0(A.budget)+'</i></b></span><div class="bar'+(f>1?' over':'')+'" style="--c:'+c+'"><i style="width:'+Math.min(100,f*100)+'%"></i></div></button>'+
-    '<button class="btn wht" data-act="xfer" data-k="'+k+'">'+SV('swap')+' Move money</button></div>';
+  const tb=x=>sum(Object.values(RT.sp[x].acc),a=>a.bal),G=tb('personal')+tb('bank'),SVD=sum(RT.goals||[],g=>g.saved);
+  const mvOf=kk=>sum(actItems(kk).filter(t=>String(t.d||'').startsWith(m)&&t.cat!=='move'&&t.cat!=='goal'),t=>t.a);
+  let h='<div class="card span vh va"><div class="vh-k"><small>All accounts</small><button class="hrf" data-act="xfer" aria-label="Move money">'+SV('swap')+'</button></div><b class="vh-n num">'+rd('gt',fmt(G))+'</b><div class="vh-s">'+(SVD?'Plus '+fmt0(SVD)+' saved in goals':'Across personal and bank')+'</div>'+
+    '<div class="gbar va-bar">'+['personal','bank'].map(x=>'<i class="'+x+'" style="flex:'+Math.max(0.0001,tb(x))+'"></i>').join('')+'</div>'+
+    '<div class="va-sp">'+['personal','bank'].map(x=>'<button data-act="space" data-k="'+x+'" class="'+x+(x===RT.cur?' on':'')+'"><i></i><span><small>'+SPN[x]+'</small><b class="num">'+fmt0(tb(x))+'</b></span></button>').join('')+'</div></div>';
+  h+='<div class="va-h"><b>'+SPN[RT.cur]+'</b><small>'+AK.length+' account'+(AK.length>1?'s':'')+'</small></div><div class="va-cards">'+AK.map(kk=>{const a=D.acc[kk],cc=a.c||c,mv=mvOf(kk);return '<button class="va-c'+(kk===k?' on':'')+'" data-act="accpick" data-k="'+kk+'" style="--c:'+cc+'"><span class="va-ci">'+SV(a.ic||'wallet')+'</span><small>'+esc(a.name)+'</small><b class="num">'+fmt(a.bal)+'</b><em class="num '+(mv>=0?'up':'dn')+'">'+(mv>=0?'+':'\u2212')+fmt0(Math.abs(mv))+' this month</em></button>'}).join('')+'<button class="va-c va-add" data-act="accadd">'+SV('plus')+'<small>Add</small></button></div>';
+  h+='<div class="card va-d" style="--c:'+c+'"><div class="va-act"><button data-act="xfer" data-k="'+k+'"><i>'+SV('swap')+'</i>Move</button><button data-act="accbud"><i>'+SV('chart')+'</i>Budget</button><button data-act="accedit"><i>'+SV('edit')+'</i>Edit</button></div>'+
+    '<button class="va-bud" data-act="accbud"><span><small>Spent this month</small><b class="num">'+fmt0(spent)+'</b></span><span class="r"><small>'+(A.budget?(f>1?'Over by '+fmt0(spent-A.budget):fmt0(A.budget-spent)+' left'):'No budget')+'</small><b class="num">'+(A.budget?'of '+fmt0(A.budget):'Set one')+'</b></span><div class="bar'+(f>1?' over':'')+'" style="--c:'+c+'"><i style="width:'+Math.min(100,f*100)+'%"></i></div></button></div>';
   h+=actHtml(k);$('accounts').innerHTML=h}
 /* add / edit an account */
 function accEdit(k){const isNew=!k,A=k?D.acc[k]:{name:'',bal:0,budget:0,tx:[],ic:'wallet',c:RT.cur==='bank'?'#0a84ff':'#30d158'};let ic=A.ic||'wallet',c=A.c||(RT.cur==='bank'?'#0a84ff':'#30d158');
